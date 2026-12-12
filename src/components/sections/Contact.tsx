@@ -59,7 +59,7 @@ export const Contact = () => {
         setStatus('error');
         setErrorMessage(result.message || 'Something went wrong. Please try again.');
       }
-    } catch (error) {
+    } catch {
       setStatus('error');
       setErrorMessage('Network error. Please try again later.');
     }
@@ -282,7 +282,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-bold uppercase tracking-wider">Location</div>
-                  <div className="font-extrabold text-retro-black dark:text-white">India</div>
+                  <div className="font-extrabold text-retro-black dark:text-white">Umreth, Gujarat, India</div>
                 </div>
               </div>
             </div>

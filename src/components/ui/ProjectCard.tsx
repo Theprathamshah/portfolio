@@ -6,9 +6,10 @@ import { TechBadge } from './TechBadge';
 interface ProjectCardProps {
   project: Project;
   index: number;
+  onSelect: (project: Project) => void;
 }
 
-export const ProjectCard = ({ project, index }: ProjectCardProps) => {
+export const ProjectCard = ({ project, index, onSelect }: ProjectCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -18,7 +19,12 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       className="group relative flex flex-col h-full glass-card glass-card-hover overflow-hidden"
     >
       {/* Project Image Preview */}
-      <div className="relative h-52 overflow-hidden bg-white/5 border-b border-white/5">
+      <button
+        type="button"
+        onClick={() => onSelect(project)}
+        className="relative h-52 w-full overflow-hidden bg-retro-black/5 dark:bg-white/5 border-b border-retro-black/10 dark:border-white/5 text-left focus:outline-none cursor-pointer"
+        aria-label={`Open case study for ${project.title}`}
+      >
         {project.image ? (
           <div className="relative h-full w-full">
             {/* macOS Style Bar for live projects */}
@@ -27,7 +33,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 <div className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
                 <div className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                <div className="ml-2 px-2 py-0.5 rounded text-[10px] bg-retro-black/10 dark:bg-white/5 text-retro-gray/60 dark:text-white/50 truncate max-w-[150px] font-bold">
+                <div className="ml-2 px-2 py-0.5 rounded text-[10px] bg-white/10 text-white/80 truncate max-w-[150px] font-bold">
                   {project.link.replace('https://', '')}
                 </div>
               </div>
@@ -40,9 +46,9 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-               <p className="text-white text-xs font-bold backdrop-blur-sm bg-black/20 px-3 py-1.5 rounded-full">
-                 {project.link ? 'Live Preview' : 'Technical Case Study'}
-               </p>
+              <p className="text-white text-xs font-bold backdrop-blur-sm bg-black/30 px-3 py-1.5 rounded-full">
+                {project.link ? 'View Case Study & Live App' : 'Read Technical Case Study'}
+              </p>
             </div>
           </div>
         ) : (
@@ -52,14 +58,20 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
             </svg>
           </div>
         )}
-      </div>
+      </button>
 
       <div className="p-6 flex flex-col flex-grow select-none">
-        <div className="flex justify-between items-start mb-4">
-          <h2 className="text-xl font-extrabold text-retro-black dark:text-white group-hover:text-retro-orange transition-colors">
-            {project.title}
-          </h2>
-          <div className="flex gap-2">
+        <div className="flex justify-between items-start gap-3 mb-4">
+          <button
+            type="button"
+            onClick={() => onSelect(project)}
+            className="text-left focus:outline-none cursor-pointer"
+          >
+            <h2 className="text-xl font-extrabold text-retro-black dark:text-white group-hover:text-retro-orange transition-colors">
+              {project.title}
+            </h2>
+          </button>
+          <div className="flex gap-2 shrink-0">
             {project.github && (
               <a
                 href={project.github}
@@ -84,29 +96,37 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
             )}
           </div>
         </div>
-        
-        <p className="text-sm text-retro-gray dark:text-white/75 mb-6 leading-relaxed font-medium">
+
+        <p className="text-sm text-retro-gray dark:text-white/75 mb-5 leading-relaxed font-medium">
           {project.description}
         </p>
 
         {project.impact && (
-          <div className="mb-6 p-3 rounded-xl bg-retro-orange/5 border border-retro-orange/15">
+          <div className="mb-5 p-3 rounded-xl bg-retro-orange/5 border border-retro-orange/15">
             <p className="text-xs font-bold text-retro-orange flex items-center gap-2">
-              <span className="relative flex h-1.5 w-1.5">
+              <span className="relative flex h-1.5 w-1.5 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-retro-orange opacity-40"></span>
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-retro-orange"></span>
               </span>
-              {project.impact}
+              <span>{project.impact}</span>
             </p>
           </div>
         )}
 
         {/* Tech tags styled as rounded-full glassmorphic pill badges */}
-        <div className="mt-auto flex flex-wrap gap-2">
+        <div className="mt-auto flex flex-wrap gap-2 mb-4">
           {project.tech.map((skill) => (
             <TechBadge key={skill} name={skill} interactive={true} />
           ))}
         </div>
+
+        <button
+          type="button"
+          onClick={() => onSelect(project)}
+          className="text-xs font-extrabold text-retro-orange hover:underline inline-flex items-center gap-1 self-start pt-2 border-t border-retro-black/5 dark:border-white/5 w-full cursor-pointer"
+        >
+          Read Architecture Details →
+        </button>
       </div>
     </motion.div>
   );

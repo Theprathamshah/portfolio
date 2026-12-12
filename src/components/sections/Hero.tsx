@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { GitHubIcon, LinkedInIcon } from '../ui/Icons';
-import { socialLinks, resumeUrl } from '@/data/portfolio';
+import { socialLinks, resumeUrl, heroImpactMetrics } from '@/data/portfolio';
 import { SystemArchitecture } from '../ui/SystemArchitecture';
+
+const MotionLink = motion(Link);
 
 // Custom SVG Icons for Tech Stack Tags
 const JavaIcon = () => (
@@ -14,13 +17,17 @@ const JavaIcon = () => (
   </svg>
 );
 
-const GoIcon = () => (
-  <svg className="w-5 h-5 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 10h-4v4h4" />
-    <path d="M12 12a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" />
-    <path d="M2 6h8" />
-    <path d="M2 10h6" />
-    <path d="M2 14h4" />
+const SpringIcon = () => (
+  <svg className="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12c0 3.1 1.41 5.87 3.62 7.7" />
+    <path d="M8 14c1.5 1.5 4.5 2 7 0 2-1.6 2.5-5 1.5-8-3 1-6.5 2.5-8.5 5" />
+  </svg>
+);
+
+const NodeIcon = () => (
+  <svg className="w-5 h-5 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+    <circle cx="12" cy="12" r="3" />
   </svg>
 );
 
@@ -42,17 +49,6 @@ const DockerIcon = () => (
   </svg>
 );
 
-const KafkaIcon = () => (
-  <svg className="w-5 h-5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="5" r="3" />
-    <circle cx="5" cy="18" r="3" />
-    <circle cx="19" cy="18" r="3" />
-    <path d="M10 7.5L6.5 15.5" />
-    <path d="M14 7.5L17.5 15.5" />
-    <path d="M8 18h8" />
-  </svg>
-);
-
 const PostgresIcon = () => (
   <svg className="w-5 h-5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M12 22c5.523 0 10-2.239 10-5s-4.477-5-10-5-10 2.239-10 5 4.477 5 10 5z" />
@@ -69,10 +65,10 @@ const MailIcon = ({ className = 'w-6 h-6' }) => (
 
 const techTags = [
   { name: 'Java', icon: <JavaIcon /> },
-  { name: 'Go', icon: <GoIcon /> },
+  { name: 'Spring Boot', icon: <SpringIcon /> },
+  { name: 'Node.js', icon: <NodeIcon /> },
   { name: 'AWS', icon: <AWSIcon /> },
   { name: 'Docker', icon: <DockerIcon /> },
-  { name: 'Kafka', icon: <KafkaIcon /> },
   { name: 'PostgreSQL', icon: <PostgresIcon /> },
 ];
 
@@ -95,7 +91,7 @@ export const Hero = () => {
             className="mb-6 flex flex-wrap items-center gap-3"
           >
             <span className="inline-flex items-center gap-1.5 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-retro-orange/10 text-retro-orange border border-retro-orange/20 select-none">
-              Distributed Systems Engineer
+              Backend & Distributed Systems
             </span>
             <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 select-none">
               <span className="relative flex h-1.5 w-1.5">
@@ -108,7 +104,7 @@ export const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Premium SaaS Typography */}
+          {/* Typography */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -122,7 +118,7 @@ export const Hero = () => {
               Build <span className="text-retro-orange text-glow">Scalable</span> Distributed Systems
             </h1>
             <h2 className="text-2xl md:text-3xl font-bold text-retro-gray/50 dark:text-white/50 leading-tight">
-              Elegant Backend Architecture
+              Cloud-Native Backend Architecture
             </h2>
           </motion.div>
 
@@ -133,8 +129,8 @@ export const Hero = () => {
             transition={{ duration: 0.8, delay: 0.35 }}
             className="text-base text-retro-gray dark:text-white/60 leading-relaxed mb-8 max-w-xl font-medium"
           >
-            Backend-focused engineer passionate about designing distributed systems and high-performance architectures. 
-            I love turning complex problems into simple, efficient and reliable solutions.
+            Software Engineer with 2+ years of experience building scalable backend systems and event-driven AWS architectures.
+            Led a 5-member team supporting 100K+ daily transactions and delivered a 30x AWS Lambda API speedup.
           </motion.p>
 
           {/* Call-to-Actions & Social Icons */}
@@ -144,8 +140,8 @@ export const Hero = () => {
             transition={{ duration: 0.8, delay: 0.42 }}
             className="flex flex-wrap items-center gap-4"
           >
-            <motion.a
-              href="#projects"
+            <MotionLink
+              to="/projects"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
               className="px-6 py-3.5 rounded-full bg-gradient-to-r from-retro-orange to-retro-rust text-white font-bold hover:shadow-[0_0_20px_rgba(255,107,53,0.45)] transition-all duration-300 flex items-center gap-2 group text-sm"
@@ -154,8 +150,8 @@ export const Hero = () => {
               <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
-            </motion.a>
-            
+            </MotionLink>
+
             <motion.a
               href={resumeUrl}
               target="_blank"
@@ -216,13 +212,39 @@ export const Hero = () => {
         </motion.div>
       </div>
 
+      {/* Proof Points / Impact Strip */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+      >
+        {heroImpactMetrics.map((metric) => (
+          <div
+            key={metric.label}
+            className="glass-card p-5 border border-retro-black/10 dark:border-white/10 hover:border-retro-orange/30 transition-colors"
+          >
+            <div className="text-2xl md:text-3xl font-extrabold text-retro-orange tracking-tight mb-1">
+              {metric.value}
+            </div>
+            <div className="text-xs font-extrabold uppercase tracking-wider text-retro-black dark:text-white">
+              {metric.label}
+            </div>
+            <div className="text-xs text-retro-gray/75 dark:text-white/50 font-medium mt-0.5">
+              {metric.sublabel}
+            </div>
+          </div>
+        ))}
+      </motion.div>
+
       {/* About Me Section at the bottom */}
       <motion.div
         initial={{ opacity: 0, y: 35 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="w-full glass-card p-8 md:p-10 mt-6"
+        className="w-full glass-card p-8 md:p-10"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-4 flex flex-col gap-2">
@@ -235,10 +257,10 @@ export const Hero = () => {
           </div>
           <div className="md:col-span-8 flex flex-col gap-6">
             <p className="text-base text-retro-gray dark:text-white/60 leading-relaxed max-w-2xl font-medium">
-              I specialize in designing and building distributed systems that
-              handle millions of requests with low latency and high reliability.
+              From cutting AWS Lambda receipt-processing latency from 30s to 1s and running 100K+ daily retail transactions at 99.9% SLA,
+              to contributing Virtual Threads support to Spring Cloud AWS and fixing rendering bugs in CNCF Backstage—I build systems that stay fast and reliable under load.
             </p>
-            
+
             {/* Tech tag list using glassmorphic pills */}
             <div className="flex flex-wrap gap-2.5">
               {techTags.map((tag) => (
