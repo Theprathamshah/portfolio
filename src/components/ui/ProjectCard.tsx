@@ -18,16 +18,48 @@ export const ProjectCard = ({ project, index, onSelect }: ProjectCardProps) => {
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="group relative flex flex-col h-full glass-card glass-card-hover overflow-hidden"
     >
-      {/* Project Image Preview */}
+      {/* Project Visual Preview or Architecture Blueprint */}
       <button
         type="button"
         onClick={() => onSelect(project)}
         className="relative h-52 w-full overflow-hidden bg-retro-black/5 dark:bg-white/5 border-b border-retro-black/10 dark:border-white/5 text-left focus:outline-none cursor-pointer"
         aria-label={`Open case study for ${project.title}`}
       >
-        {project.image ? (
+        {project.blueprint ? (
+          <div className="h-full w-full p-5 flex flex-col justify-between bg-gradient-to-br from-retro-orange/10 via-retro-cream to-retro-purple/10 dark:from-retro-orange/15 dark:via-retro-black dark:to-retro-purple/15">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-retro-orange px-2.5 py-1 rounded-full bg-retro-orange/10 border border-retro-orange/20">
+                Production Architecture
+              </span>
+              <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                {project.blueprint.metric}
+              </span>
+            </div>
+
+            <div className="my-auto">
+              <p className="text-xs font-bold text-retro-gray dark:text-white/60 mb-2.5">
+                {project.blueprint.subtitle}
+              </p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {project.blueprint.flow.map((step, i) => (
+                  <div key={step} className="flex items-center gap-1.5">
+                    <span className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-white/80 dark:bg-white/10 text-retro-black dark:text-white border border-retro-black/10 dark:border-white/15 shadow-sm">
+                      {step}
+                    </span>
+                    {i < project.blueprint!.flow.length - 1 && (
+                      <span className="text-retro-orange font-extrabold text-xs">→</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="text-[10px] font-bold text-retro-gray/70 dark:text-white/45 uppercase tracking-wider">
+              Click to inspect architecture & trade-offs
+            </div>
+          </div>
+        ) : project.image ? (
           <div className="relative h-full w-full">
-            {/* macOS Style Bar for live projects */}
             {project.link && (
               <div className="absolute top-0 left-0 right-0 h-6 bg-black/40 backdrop-blur-sm z-20 flex items-center px-3 gap-1.5 border-b border-white/5">
                 <div className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
@@ -113,7 +145,6 @@ export const ProjectCard = ({ project, index, onSelect }: ProjectCardProps) => {
           </div>
         )}
 
-        {/* Tech tags styled as rounded-full glassmorphic pill badges */}
         <div className="mt-auto flex flex-wrap gap-2 mb-4">
           {project.tech.map((skill) => (
             <TechBadge key={skill} name={skill} interactive={true} />
@@ -125,7 +156,7 @@ export const ProjectCard = ({ project, index, onSelect }: ProjectCardProps) => {
           onClick={() => onSelect(project)}
           className="text-xs font-extrabold text-retro-orange hover:underline inline-flex items-center gap-1 self-start pt-2 border-t border-retro-black/5 dark:border-white/5 w-full cursor-pointer"
         >
-          Read Architecture Details →
+          Read Case Study & Trade-offs →
         </button>
       </div>
     </motion.div>
