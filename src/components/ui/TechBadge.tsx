@@ -352,6 +352,106 @@ export const getTechIcon = (name: string) => {
           <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
         </svg>
       );
+    case 'sql':
+      return (
+        <svg className="w-3 h-3 text-[#336791]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+          <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+        </svg>
+      );
+    case 'springcloudaws':
+      return (
+        <svg className="w-3 h-3 text-[#6DB33F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M17.5 19A4.5 4.5 0 0 0 18 10h-1.26A7 7 0 1 0 4 16.2" />
+          <path d="M12 13v8M9 18l3 3 3-3" />
+        </svg>
+      );
+    case 'quarkus':
+      return (
+        <svg className="w-3 h-3 text-[#4695EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      );
+    case 'restapis':
+    case 'restapi':
+      return (
+        <svg className="w-3 h-3 text-[#0EA5E9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" />
+        </svg>
+      );
+    case 'apigateway':
+      return (
+        <svg className="w-3 h-3 text-[#A855F7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="4" width="18" height="6" rx="1" />
+          <rect x="3" y="14" width="18" height="6" rx="1" />
+        </svg>
+      );
+    case 'iam':
+      return (
+        <svg className="w-3 h-3 text-[#DD344C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      );
+    case 'githubactions':
+      return (
+        <svg className="w-3 h-3 text-[#2088FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+        </svg>
+      );
+    case 'cicd':
+      return (
+        <svg className="w-3 h-3 text-[#10B981]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+          <path d="M16 16h5v5" />
+        </svg>
+      );
+    case 'webassembly':
+    case 'wasm':
+      return (
+        <svg className="w-3 h-3 text-[#654FF0]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M14.7 2c0 1.5-1.2 2.7-2.7 2.7S9.3 3.5 9.3 2H2v20h20V2h-7.3zM10.8 18.5h-1.6l-.8-3.8-.8 3.8H6l-1.3-6h1.5l.7 3.9.8-3.9h1.4l.8 3.9.7-3.9h1.5l-1.3 6zm6.5 0l-.4-1.4h-2l-.4 1.4H13l1.9-6h1.9l1.9 6h-1.4z" />
+        </svg>
+      );
+    case 'supabase':
+      return (
+        <svg className="w-3 h-3 text-[#3ECF8E]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5 2L4 14h7.5l-1 8L20 10h-7.5l1-8z" />
+        </svg>
+      );
+    case 'stripe':
+      return (
+        <svg className="w-3 h-3 text-[#635BFF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+      );
+    case 'virtualthreads':
+    case 'projectloom':
+    case 'completablefuture':
+      return (
+        <svg className="w-3 h-3 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      );
+    case 'wiremock':
+      return (
+        <svg className="w-3 h-3 text-[#00A3E0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </svg>
+      );
+    case 'rnnoise':
+      return (
+        <svg className="w-3 h-3 text-[#EC4899]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2 12h2l2-5 3 10 3-14 3 14 2-5h5" />
+        </svg>
+      );
     default:
       // Fallback icon for abstract concepts (system design, microservices, concurrency, CI/CD, etc.)
       return (

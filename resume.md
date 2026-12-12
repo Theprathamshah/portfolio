@@ -1,90 +1,50 @@
+# Pratham Shah
+
+**Software Engineer | Backend & Distributed Systems**
+Umreth, Gujarat, India • +91-7041655968 • itspratham2911@gmail.com
+
 ---
 
-# Full-Stack Software Engineer
+## Summary
 
-Full-Stack Software Engineer with **2+ years of experience** architecting scalable distributed systems using **Java** and **Node.js**. Expertise in building **event-driven microservices on AWS** and optimizing **high-throughput data pipelines**. Proven track record of enhancing system performance, reducing latency, and designing resilient backend infrastructure for **e-commerce** and **SaaS** products.
+Software Engineer with **2+ years of experience** building scalable backend systems, distributed applications, and cloud-native infrastructure. Led delivery for a **5-member team** supporting **100K+ daily transactions** and achieved a **30x improvement** in AWS Lambda API performance. Experienced in Java, Spring Boot, Node.js, AWS, and event-driven architectures.
 
 ---
 
 ## Technical Skills
 
-### Languages
-
-* Java
-* TypeScript
-* JavaScript
-* Go
-
-### Backend Frameworks
-
-* Spring Boot
-* Hibernate
-* Node.js
-* NestJS
-* Express.js
-* Serverless Framework
-* Backstage
-* React
-
-### Cloud & DevOps
-
-* AWS (Lambda, Step Functions, SQS, EventBridge, S3, ECS Fargate, Kinesis)
-* Docker
-* Terraform
-* GitLab CI/CD
-
-### Databases & Messaging
-
-* PostgreSQL
-* MySQL
-* MongoDB
-* DynamoDB
-* Redis
-* Kinesis
-* RabbitMQ
+* **Languages:** Java, JavaScript, TypeScript, SQL, Python, C++
+* **Backend:** Spring Boot, Spring Cloud AWS, Quarkus, Node.js, Express, REST APIs, Microservices
+* **Cloud & Messaging:** AWS Lambda, S3, SQS, SNS, EventBridge, Step Functions, API Gateway, IAM
+* **Databases:** PostgreSQL, MySQL, MongoDB, DynamoDB, Redis
+* **Frontend:** React, Next.js, WebAssembly, Tailwind CSS
+* **DevOps & Tools:** Docker, Git, GitHub Actions, CI/CD, Terraform, Linux, Backstage
 
 ---
 
 ## Experience
 
-### **Elevation Services**
+### Elevation Services — Ahmedabad, India (`June 2024 – Present`)
+**Fullstack Software Developer (Full-time)**
 
-**Fullstack Software Developer (Backend Focus)**
-*Sep 2023 – Present*
-
-* Implemented **serverless, event-driven backend services** on AWS (Lambda, Step Functions, EventBridge) to orchestrate complex ETL workflows for a major UK retailer, processing **50k+ product updates daily**.
-* Developed robust **Java Spring Boot microservices** using Nomad to manage core e-commerce domains (Products, Taxonomy, Inventory), leveraging Hibernate for efficient ORM and transactional integrity.
-* Optimized data ingestion pipelines by implementing a **Change Data Capture (CDC)** pattern with Node.js and SQS, reducing data synchronization latency by **35%** across distributed systems.
-* Designed and implemented resilient **fault-tolerance strategies** using Dead Letter Queues (DLQ) and exponential backoff retry mechanisms, ensuring **99.9% data reliability** for high-volume supplier feeds.
-* Extended the **Backstage developer portal** by writing custom backend plugins in Node.js, automating repository scaffolding and standardizing CI/CD configurations across engineering teams.
-
----
-
-### **Kevit.io**
-
-**Software Developer**
-*Nov 2022 – Sep 2023*
-
-* Developed high-performance **microservices in NestJS and TypeScript** deployed on AWS EKS, supporting large-scale concurrent requests with low latency through asynchronous messaging and query optimization.
-* Integrated third-party services including **Twilio, Firebase, and SendGrid** for real-time notifications and communication features.
-* Implemented standardized **error handling, logging, and observability** using Sentry and Grafana Loki to improve incident detection and resolution time.
-* Centralized authentication and identity management using **Ory Kratos**, streamlining user lifecycle processes across multiple services.
+* **Performance Engineering:** Optimized a production AWS Lambda receipt-processing API, achieving a **30x performance improvement** by reducing response time from 30 seconds to 1 second through MySQL query batching, atomic transactions, and batched EventBridge integration.
+* **Distributed Systems:** Engineered a Replenishment Management System (RMS) processing **100,000+ daily order transactions** for a major UK retail client (Wickes), ensuring data consistency across distributed services.
+* **System Architecture:** Designed a centralized Stock Master system as the single source of truth for organization-wide inventory, enabling event-driven synchronization across downstream platforms.
+* **Technical Leadership:** Led delivery for a **5-member global team** as acting Team Lead, coordinating feature development, QA, and zero-downtime production releases.
+* **Production Reliability:** Resolved critical P1/P2 incidents, **reducing MTTR by 30%** while supporting a **99.9% SLA** through direct stakeholder collaboration.
+* **System Monitoring:** Implemented a graph-based dependency visualization tool integrated with event-driven backends, improving metadata monitoring for **50,000+ daily product updates**.
 
 ---
 
-### **Inexture**
+## Open Source Contributions
 
-**Software Developer**
-*Jun 2021 – Jul 2022*
-
-* Developed **RESTful APIs** using NestJS and TypeScript, implementing **Redis-based server-side caching** to efficiently handle peak traffic loads.
-* Built and deployed a **full-stack internal resource management tool**, handling database design in MongoDB and backend logic with Express.js.
+* **Spring Cloud AWS (Merged PR #1695):** Contributed Java 21+ Virtual Threads support for SQS listener container auto-configuration, integrating Spring Boot threading properties and compatibility handling.
+* **Backstage (CNCF) (Merged PR #35399):** Fixed infinite re-rendering in the Catalog plugin's `EntitySwitch` through asynchronous predicate caching and regression tests.
 
 ---
 
-## Achievements
+## Achievements & Education
 
-* Solved **470+ problems on LeetCode**, maintaining consistency in **Data Structures, Algorithms, and System Design**.
-* Mentored junior developers on **backend best practices**, **code reviews**, and **AWS Serverless architecture patterns**.
-
----
+* **LeetCode:** Knight | 2,030 Contest Rating | Top 2.26% | 960 Problems Solved
+* **ChessKit:** Contributed to core Elo estimation logic
+* **Education:** B.E. in Information Technology, A.D. Patel Institute of Technology, Anand (2020–2024) — CGPA: 7.9

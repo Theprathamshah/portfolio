@@ -1,81 +1,110 @@
-import type { Experience, ProfileCard, Project, SocialLink, TechCategory } from '@/types';
+import type {
+  Education,
+  Experience,
+  LeetCodeFallback,
+  OpenSourceContribution,
+  ProfileCard,
+  Project,
+  SocialLink,
+  TechCategory,
+} from '@/types';
 
 export const resumeUrl: string =
-  import.meta.env.VITE_RESUME_URL ||
-  'https://drive.google.com/file/d/128eI4oye7YAdSs1h3bxa_E2N6y2epdE0/view?usp=sharing';
+  import.meta.env.VITE_RESUME_URL || '/resume.pdf';
+
+export const heroImpactMetrics = [
+  { value: '30x', label: 'AWS Lambda Speedup', sublabel: '30s → 1s API latency' },
+  { value: '100K+', label: 'Daily Transactions', sublabel: '99.9% SLA at Wickes' },
+  { value: 'CNCF & Spring', label: 'Merged OSS PRs', sublabel: 'Backstage & Cloud AWS' },
+  { value: '2,030', label: 'LeetCode Knight', sublabel: 'Top 2.26% • 960+ solved' },
+];
 
 export const featuredProjects: Project[] = [
   {
-    title: 'Event-Driven ETL Orchestrator',
-    description: 'Scalable system processing 50k+ product updates daily using AWS Step Functions and Lambda.',
-    longDescription: 'Developed a serverless, event-driven backend to orchestrate complex ETL workflows for a major UK retailer. Leveraged AWS Kinesis and EventBridge for real-time data streaming and synchronization.',
-    tech: ['Java', 'Spring Boot', 'AWS Lambda', 'Step Functions', 'Kinesis'],
-    impact: 'Improved data consistency and processed 50k+ updates daily.',
-    image: '/projects/etl.webp',
+    title: 'ScatterMerge',
+    description:
+      'High-throughput asynchronous API aggregator & secure webhook dispatcher built with Java Virtual Threads.',
+    longDescription:
+      'Designed a high-throughput API aggregation service using the Scatter-Gather pattern to parallelize external API requests and reduce response latency. Leveraged Java Virtual Threads (Project Loom) and CompletableFuture under strict timeout budgets with automatic fallbacks, and implemented a secure webhook dispatcher with exponential backoff retries and HMAC-SHA256 signatures.',
+    tech: ['Java', 'Spring Boot', 'Project Loom', 'Virtual Threads', 'CompletableFuture', 'WireMock', 'Docker'],
+    impact: 'Non-blocking Scatter-Gather concurrency with exponential backoff & HMAC-SHA256 signed webhooks.',
+    github: 'https://github.com/Theprathamshah/ScatterMerge',
+    image: '/projects/scattermerge.webp',
     featured: true,
   },
   {
     title: 'Voxi',
-    description: 'Audio Extraction & Noise Reduction SaaS using client-side WebAssembly (WASM).',
-    longDescription: 'Engineered a client-heavy, server-light SaaS application for local audio extraction and AI-powered background noise reduction. Runs FFmpeg and RNNoise completely inside the browser via WebAssembly, saving 100% of server-side GPU processing costs.',
-    tech: ['Next.js', 'TypeScript', 'Supabase', 'WebAssembly', 'Stripe', 'Tailwind CSS'],
-    impact: 'Achieved zero-server-cost processing using local browser WASM execution.',
+    description:
+      'Audio Extraction & Noise Suppression SaaS powered by client-side WebAssembly (FFmpeg + RNNoise).',
+    longDescription:
+      'Designed a client-heavy, server-light SaaS architecture for local audio extraction and AI background noise suppression, eliminating server-side GPU processing costs. Compiled FFmpeg and RNNoise into WebAssembly, achieving 24x real-time processing speed and processing 60 seconds of audio in 2.5 seconds.',
+    tech: ['Next.js', 'TypeScript', 'WebAssembly', 'FFmpeg', 'RNNoise', 'Supabase', 'Stripe', 'Tailwind CSS'],
+    impact: '24x real-time WASM speed — 60s of audio processed in 2.5s with zero server GPU cost.',
     link: 'https://voxi-amber.vercel.app/',
     github: 'https://github.com/Theprathamshah/voxi',
     image: '/projects/voxi.webp',
     featured: true,
   },
   {
+    title: 'Event-Driven ETL & Dependency Graph',
+    description:
+      'Serverless ETL orchestration and graph-based dependency monitoring for 50k+ daily product updates.',
+    longDescription:
+      'Developed serverless, event-driven backend workflows on AWS (Lambda, Step Functions, EventBridge) alongside a graph-based dependency visualization tool for a major UK retailer (Wickes). Improved metadata monitoring, observability, and downstream synchronization across 50,000+ daily product updates.',
+    tech: ['Java', 'Spring Boot', 'AWS Lambda', 'Step Functions', 'EventBridge', 'MySQL'],
+    impact: 'Monitored and synchronized 50,000+ daily product updates with graph-based observability.',
+    image: '/projects/etl.webp',
+    featured: true,
+  },
+  {
     title: 'FreeChess Engine',
-    description: 'Full-featured chess platform with real-time AI analysis and TTS move explanations.',
-    longDescription: 'Engineered a comprehensive chess application featuring move validation, game analysis, and a custom move-explanation engine powered by Text-to-Speech. Integrated complex game logic with a modern, responsive UI.',
+    description:
+      'Full-featured chess platform with real-time AI analysis and TTS move explanations.',
+    longDescription:
+      'Engineered a comprehensive chess application featuring move validation, Stockfish game analysis, and a custom move-explanation engine powered by the Web Speech API. Integrated complex game logic with a responsive UI.',
     tech: ['React', 'TypeScript', 'Web Speech API', 'Stockfish', 'Framer Motion'],
-    impact: 'Built a professional-grade chess suite with premium analysis features.',
+    impact: 'Built a professional-grade chess suite with real-time engine analysis and voice commentary.',
     link: 'https://freechess-kappa.vercel.app/',
     github: 'https://github.com/Theprathamshah/Freechess',
     image: '/projects/freechess.webp',
     featured: true,
   },
   {
-    title: 'ScatterMerge',
-    description: 'High-throughput asynchronous API aggregator & webhook dispatcher.',
-    longDescription: 'Developed an enterprise-grade asynchronous API aggregation gateway using the Scatter-Gather design pattern. Leveraged Java 25 Virtual Threads (Project Loom) and CompletableFuture to query multiple partner APIs concurrently, enforcing strict timeout budgets with automatic fallbacks and delivering payload notifications asynchronously via HMAC-SHA256 signed webhooks.',
-    tech: ['Java', 'Spring Boot', 'Project Loom', 'Docker', 'WireMock', 'Security'],
-    impact: 'Eliminated HTTP thread starvation under high concurrency with non-blocking Scatter-Gather processing.',
-    github: 'https://github.com/Theprathamshah/ScatterMerge',
-    image: '/projects/scattermerge.webp',
-    featured: true,
-  },
-  {
     title: 'Distributed Stock Migration',
-    description: 'Migrated 25 million records with zero downtime using Step Functions.',
-    longDescription: 'Engineered a resilient migration strategy to move 25 million stock records from legacy systems to a microservices architecture, ensuring data integrity and 99.9% reliability.',
-    tech: ['Java', 'AWS Step Functions', 'S3', 'Microservices', 'SQS'],
-    impact: 'Zero-downtime migration of 25M records.',
+    description:
+      'Migrated 25 million stock records with zero downtime using AWS Step Functions and Stock Master sync.',
+    longDescription:
+      'Engineered a resilient migration strategy to move 25 million stock records from legacy systems to a centralized Stock Master microservices architecture, ensuring transactional integrity, zero downtime, and 99.9% reliability.',
+    tech: ['Java', 'AWS Step Functions', 'S3', 'SQS', 'Microservices'],
+    impact: 'Zero-downtime migration of 25M records with event-driven consistency.',
     image: '/projects/migration.webp',
   },
   {
     title: 'BigInt C++ Library',
-    description: 'High-performance library for arbitrary-precision arithmetic on numbers exceeding 10^18.',
-    longDescription: 'Developed a robust C++ library for handling extremely large mathematical operations using string-based storage. Implemented optimized algorithms for addition, subtraction, multiplication, division, and modulo.',
+    description:
+      'High-performance library for arbitrary-precision arithmetic on numbers exceeding 10^18.',
+    longDescription:
+      'Developed a robust C++ library for handling extremely large mathematical operations using string-based storage. Implemented optimized algorithms for addition, subtraction, multiplication, division, and modulo.',
     tech: ['C++', 'Algorithms', 'Data Structures', 'String Manipulation'],
     impact: 'Enabled precise math operations with overflow-safe execution.',
     github: 'https://github.com/Theprathamshah/BigInt',
     image: '/projects/bigint.webp',
-  }
+  },
 ];
 
 export const techStack: TechCategory[] = [
   {
     title: 'Systems & Core',
-    description: 'Where the real magic happens. Direct memory access or nothing.',
+    description: 'Concurrency, clean architecture, and reliable distributed fundamentals.',
     icon: 'circuit-board',
+    bottomLabel: 'Focus: Low-latency design, high-throughput impact.',
     items: [
       { name: 'Java' },
-      { name: 'Go' },
-      { name: 'Python' },
       { name: 'TypeScript' },
       { name: 'JavaScript' },
+      { name: 'SQL' },
+      { name: 'Python' },
+      { name: 'C++' },
       { name: 'Linux' },
       { name: 'Docker' },
       { name: 'Microservices' },
@@ -84,47 +113,49 @@ export const techStack: TechCategory[] = [
     ],
   },
   {
-    title: 'Backend & Data',
-    description: 'Handling data efficiently and keeping the server alive.',
+    title: 'Backend, Cloud & Data',
+    description: 'Production APIs, event buses, and cloud-native infrastructure at scale.',
     icon: 'server',
+    bottomLabel: 'Built For Scale: 100K+ daily transactions. 99.9% SLA.',
     items: [
       { name: 'Spring Boot' },
-      { name: 'Hibernate' },
-      { name: 'NestJS' },
-      { name: 'Express.js' },
+      { name: 'Spring Cloud AWS' },
+      { name: 'Quarkus' },
       { name: 'Node.js' },
+      { name: 'Express' },
+      { name: 'REST APIs' },
       { name: 'PostgreSQL' },
       { name: 'MySQL' },
       { name: 'MongoDB' },
       { name: 'DynamoDB' },
       { name: 'Redis' },
-      { name: 'RabbitMQ' },
-      { name: 'Elasticsearch' },
       { name: 'AWS Lambda' },
-      { name: 'Step Functions' },
-      { name: 'EventBridge' },
       { name: 'S3' },
       { name: 'SQS' },
       { name: 'SNS' },
-      { name: 'Kinesis' },
+      { name: 'EventBridge' },
+      { name: 'Step Functions' },
+      { name: 'API Gateway' },
+      { name: 'IAM' },
       { name: 'Terraform' },
-      { name: 'GitLab CI/CD' },
-      { name: 'JUnit / Mockito' },
-      { name: 'REST / GraphQL' },
+      { name: 'GitHub Actions' },
+      { name: 'CI/CD' },
+      { name: 'Backstage' },
     ],
   },
   {
-    title: 'Frontend (The Vibe)',
-    description: 'Making things look good enough to click.',
+    title: 'Frontend & Runtime',
+    description: 'Modern interfaces and browser-native compute with WebAssembly.',
     icon: 'palette',
+    bottomLabel: 'Clean • Fast • Client-Heavy: Zero-drama performance.',
     items: [
       { name: 'React' },
-      { name: 'TypeScript' },
-      { name: 'JavaScript' },
-      { name: 'HTML5' },
-      { name: 'CSS3' },
+      { name: 'Next.js' },
+      { name: 'WebAssembly' },
       { name: 'Tailwind CSS' },
       { name: 'Framer Motion' },
+      { name: 'HTML5' },
+      { name: 'CSS3' },
     ],
   },
 ];
@@ -135,29 +166,40 @@ export const experiences: Experience[] = [
     role: 'Fullstack Software Developer',
     type: 'Full-time',
     duration: 'June 2024 — Present',
+    location: 'Ahmedabad, India',
     current: true,
     achievements: [
-      'Implemented serverless, event-driven backend services on AWS (Lambda, Step Functions, EventBridge) to orchestrate complex ETL workflows for a major UK retailer, processing 50k+ product updates daily.',
-      'Developed robust Java Spring Boot microservices using Nomad to manage core e-commerce domains (Products, Taxonomy, Inventory, Supplier & Location), leveraging Hibernate for efficient ORM and transactional integrity.',
-      'Developed a centralized event-processing hub using Java Spring Boot, Nomad clusters and AWS Kinesis. Implemented multithreaded consumers to transform and route high-volume microservice events, significantly improving data consistency across the ecosystem',
-      'Implemented Step Function to migrate 25 million stock records from legacy sytems to new microservices, ensuring zero downtime and data integrity during the transition.',
-      'Designed and implemented resilient fault-tolerance strategies using Dead Letter Queues (DLQ) and exponential backoff retry mechanisms, ensuring 99.9% data reliability for high-volume supplier feeds.',
-      'Extended the Backstage developer portal by writing custom backend plugins in Node.js, automating repository scaffolding and standardizing CI/CD configurations across engineering teams.',
+      'Performance Engineering: Optimized a production AWS Lambda receipt-processing API, achieving a 30x performance improvement by reducing response time from 30 seconds to 1 second through MySQL query batching, atomic transactions, and batched EventBridge integration.',
+      'Distributed Systems: Engineered a Replenishment Management System (RMS) processing 100,000+ daily order transactions for a major UK retail client (Wickes), ensuring data consistency across distributed services.',
+      'System Architecture: Designed a centralized Stock Master system as the single source of truth for organization-wide inventory, enabling event-driven synchronization across downstream platforms.',
+      'Technical Leadership: Led delivery for a 5-member global team as acting Team Lead, coordinating feature development, QA, and zero-downtime production releases.',
+      'Production Reliability: Resolved critical P1/P2 incidents, reducing MTTR by 30% while supporting a 99.9% SLA through direct stakeholder collaboration.',
+      'System Monitoring: Implemented a graph-based dependency visualization tool integrated with event-driven backends, improving metadata monitoring for 50,000+ daily product updates.',
     ],
-    skills: ['AWS', 'Java', 'Spring Boot', 'Node.js', 'serverless', 'Backstage', 'React'],
+    skills: [
+      'Java',
+      'Spring Boot',
+      'AWS Lambda',
+      'EventBridge',
+      'SQS',
+      'Step Functions',
+      'MySQL',
+      'Node.js',
+      'Backstage',
+    ],
   },
   {
     company: 'Gateway',
     role: 'Software Engineer Intern (Java)',
     type: 'Internship',
-    duration: 'Nov 2023 - April 2024',
+    duration: 'Nov 2023 — April 2024',
     achievements: [
       'Designed and developed an automated video generation pipeline using Java, Spring Boot, and FFmpeg to produce high-quality videos at 60 FPS.',
       'Implemented image processing workflows to optimize visual quality and performance during video rendering.',
       'Built a scheduler-driven automation system to publish generated videos to the designated portal every Monday at 12 AM without manual intervention.',
-      'Ensured reliable and consistent content delivery through end-to-end automation of video generation and publishing.'
+      'Ensured reliable and consistent content delivery through end-to-end automation of video generation and publishing.',
     ],
-    skills: ['Java', 'Spring Boot', 'FFmpeg', 'Image Processing', 'Automation', 'Backend Development', 'Scheduling Systems']
+    skills: ['Java', 'Spring Boot', 'FFmpeg', 'Image Processing', 'Automation', 'Scheduling Systems'],
   },
   {
     company: 'TatvaSoft',
@@ -165,25 +207,71 @@ export const experiences: Experience[] = [
     type: 'Internship',
     duration: 'May 2023 — June 2023',
     achievements: [
-      'Developed a library management application using the MERN stack with an intuitive Material UI interface, global state management, and REST APIs to handle book inventory, user accounts, and transactions. Improved usability and streamlined operations for library staff and users.',
+      'Developed a library management application using the MERN stack with a Material UI interface, global state management, and REST APIs to handle book inventory, user accounts, and transactions.',
       'Built and deployed a full-stack internal resource management tool, handling database design in MongoDB and backend logic with Express.js.',
     ],
-    skills: ['NestJS', 'TypeScript', 'Redis', 'MongoDB', 'Express.js'],
+    skills: ['MongoDB', 'Express', 'React', 'Node.js', 'REST APIs'],
   },
 ];
+
+export const education: Education = {
+  institution: 'A.D. Patel Institute of Technology, Anand',
+  degree: 'Bachelor of Engineering in Information Technology',
+  duration: '2020 — 2024',
+  grade: 'CGPA: 7.9',
+};
+
+export const openSourceContributions: OpenSourceContribution[] = [
+  {
+    project: 'Spring Cloud AWS',
+    badge: 'Merged PR #1695',
+    url: 'https://github.com/awspring/spring-cloud-aws/pull/1695',
+    description:
+      'Contributed Java 21+ Virtual Threads support for SQS listener container auto-configuration, integrating Spring Boot threading properties and compatibility handling.',
+  },
+  {
+    project: 'Backstage (CNCF)',
+    badge: 'Merged PR #35399',
+    url: 'https://github.com/backstage/backstage/pull/35399',
+    description:
+      "Fixed infinite re-rendering in the Catalog plugin's EntitySwitch through asynchronous predicate caching and regression tests.",
+  },
+  {
+    project: 'ChessKit',
+    badge: 'Core Logic',
+    url: 'https://chesskit.org/',
+    description: 'Contributed to core Elo estimation logic for chess player analytics.',
+  },
+  {
+    project: 'Learn Git Branching',
+    badge: 'UX & Fixes',
+    url: 'https://learngitbranching.js.org/',
+    description: 'UX/UI enhancements and core bug fixes for the interactive Git playground.',
+  },
+];
+
+export const leetcodeFallback: LeetCodeFallback = {
+  tier: 'Knight',
+  rating: 2030,
+  topPercentage: 'Top 2.26%',
+  solved: 960,
+  easy: 299,
+  medium: 555,
+  hard: 106,
+};
 
 export const profiles: ProfileCard[] = [
   {
     platform: 'GitHub',
     username: 'Theprathamshah',
     link: 'https://github.com/Theprathamshah',
-    description: 'Code enthusiast',
+    description: 'Open-source & distributed systems engineering',
   },
   {
     platform: 'LeetCode',
     username: 'itspratham2911',
     link: 'https://leetcode.com/u/itspratham2911/',
-    description: '485+ problems solved focusing on Data Structures & Algorithms, and System Design.',
+    description: 'Knight (2,030 Rating • Top 2.26%) • 960+ problems solved across DSA and System Design.',
   },
   {
     platform: 'Chess.com',

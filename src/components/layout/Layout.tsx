@@ -28,7 +28,7 @@ export const Layout = () => {
 
   // Scroll to top on route change
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as any });
+    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   return (

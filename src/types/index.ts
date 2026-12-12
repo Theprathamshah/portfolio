@@ -4,8 +4,9 @@ export interface TechItem {
 
 export interface TechCategory {
   title: string;
-  description?: string;
-  icon?: string;
+  description: string;
+  icon: 'circuit-board' | 'server' | 'palette';
+  bottomLabel: string;
   items: TechItem[];
 }
 
@@ -14,9 +15,34 @@ export interface Experience {
   role: string;
   type: 'Full-time' | 'Part-time' | 'Internship' | 'Contract' | 'Education';
   duration: string;
+  location?: string;
   current?: boolean;
   achievements: string[];
   skills?: string[];
+}
+
+export interface Education {
+  institution: string;
+  degree: string;
+  duration: string;
+  grade: string;
+}
+
+export interface OpenSourceContribution {
+  project: string;
+  badge: string;
+  url: string;
+  description: string;
+}
+
+export interface LeetCodeFallback {
+  tier: string;
+  rating: number;
+  topPercentage: string;
+  solved: number;
+  easy: number;
+  medium: number;
+  hard: number;
 }
 
 export interface ProfileCard {
