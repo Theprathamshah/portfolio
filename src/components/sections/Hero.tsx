@@ -1,12 +1,20 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { GitHubIcon, LinkedInIcon } from '../ui/Icons';
-import { socialLinks, resumeUrl, heroImpactMetrics } from '@/data/portfolio';
+import { ExternalLinkIcon, GitHubIcon, LinkedInIcon } from '../ui/Icons';
+import {
+  experiences,
+  featuredProjects,
+  heroImpactMetrics,
+  openSourceContributions,
+  resumeUrl,
+  socialLinks,
+} from '@/data/portfolio';
 import { SystemArchitecture } from '../ui/SystemArchitecture';
+import { EngineeringNotes } from './EngineeringNotes';
+import { TechBadge } from '../ui/TechBadge';
 
 const MotionLink = motion(Link);
 
-// Custom SVG Icons for Tech Stack Tags
 const JavaIcon = () => (
   <svg className="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
@@ -73,6 +81,10 @@ const techTags = [
 ];
 
 export const Hero = () => {
+  const topProjects = featuredProjects.slice(0, 2);
+  const currentRole = experiences[0];
+  const topOss = openSourceContributions.slice(0, 2);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -83,7 +95,6 @@ export const Hero = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
         {/* Left Bio Column */}
         <div className="lg:col-span-5 flex flex-col justify-center">
-          {/* Header Status Badges */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -104,7 +115,6 @@ export const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Typography */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -122,7 +132,6 @@ export const Hero = () => {
             </h2>
           </motion.div>
 
-          {/* Bio Text */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -133,7 +142,6 @@ export const Hero = () => {
             Led a 5-member team supporting 100K+ daily transactions and delivered a 30x AWS Lambda API speedup.
           </motion.p>
 
-          {/* Call-to-Actions & Social Icons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -165,7 +173,7 @@ export const Hero = () => {
 
             <div className="flex items-center gap-3 ml-2">
               <motion.a
-                href={socialLinks.find(s => s.name.toLowerCase() === 'github')?.url}
+                href={socialLinks.find((s) => s.name.toLowerCase() === 'github')?.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -3, scale: 1.08 }}
@@ -177,7 +185,7 @@ export const Hero = () => {
               </motion.a>
 
               <motion.a
-                href={socialLinks.find(s => s.name.toLowerCase() === 'linkedin')?.url}
+                href={socialLinks.find((s) => s.name.toLowerCase() === 'linkedin')?.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -3, scale: 1.08 }}
@@ -238,7 +246,7 @@ export const Hero = () => {
         ))}
       </motion.div>
 
-      {/* About Me Section at the bottom */}
+      {/* About Me Section */}
       <motion.div
         initial={{ opacity: 0, y: 35 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -261,7 +269,6 @@ export const Hero = () => {
               to contributing Virtual Threads support to Spring Cloud AWS and fixing rendering bugs in CNCF Backstage—I build systems that stay fast and reliable under load.
             </p>
 
-            {/* Tech tag list using glassmorphic pills */}
             <div className="flex flex-wrap gap-2.5">
               {techTags.map((tag) => (
                 <div
@@ -276,6 +283,143 @@ export const Hero = () => {
           </div>
         </div>
       </motion.div>
+
+      {/* Engineering Deep-Dives */}
+      <EngineeringNotes />
+
+      {/* Selected Work + Experience & OSS Snapshot right on / */}
+      <section className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Flagship Projects Preview */}
+        <div className="lg:col-span-7 glass-card p-6 md:p-8 flex flex-col justify-between border border-retro-black/10 dark:border-white/10">
+          <div>
+            <div className="flex items-center justify-between gap-4 mb-6">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.25em] font-extrabold text-retro-orange">
+                  Featured Code
+                </span>
+                <h3 className="text-xl md:text-2xl font-extrabold text-retro-black dark:text-white mt-0.5">
+                  Flagship Builds
+                </h3>
+              </div>
+              <Link
+                to="/projects"
+                className="text-xs font-extrabold text-retro-orange hover:underline shrink-0"
+              >
+                All 6 Projects →
+              </Link>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              {topProjects.map((project) => (
+                <div
+                  key={project.title}
+                  className="p-4 rounded-xl bg-retro-black/[0.03] dark:bg-white/[0.03] border border-retro-black/10 dark:border-white/10 flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <h4 className="font-extrabold text-retro-black dark:text-white text-base">
+                        {project.title}
+                      </h4>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${project.title} GitHub`}
+                            className="text-retro-gray/70 dark:text-white/60 hover:text-retro-orange"
+                          >
+                            <GitHubIcon className="w-4 h-4" />
+                          </a>
+                        )}
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${project.title} Live App`}
+                            className="text-retro-gray/70 dark:text-white/60 hover:text-retro-orange"
+                          >
+                            <ExternalLinkIcon className="w-4 h-4" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-xs text-retro-gray dark:text-white/65 font-medium leading-relaxed mb-3">
+                      {project.description}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.slice(0, 4).map((t) => (
+                      <TechBadge key={t} name={t} interactive={false} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Experience & OSS Snapshot */}
+        <div className="lg:col-span-5 glass-card p-6 md:p-8 flex flex-col justify-between gap-6 border border-retro-black/10 dark:border-white/10">
+          {currentRole && (
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="text-[10px] uppercase tracking-[0.25em] font-extrabold text-retro-orange">
+                  Current Role
+                </span>
+                <Link
+                  to="/experience"
+                  className="text-xs font-extrabold text-retro-orange hover:underline"
+                >
+                  Full Timeline →
+                </Link>
+              </div>
+              <h3 className="text-lg font-extrabold text-retro-black dark:text-white">
+                {currentRole.company} — {currentRole.role}
+              </h3>
+              <p className="text-xs text-retro-gray/75 dark:text-white/50 font-semibold mt-0.5 mb-3">
+                {currentRole.duration} • Acting Team Lead (5-member global team)
+              </p>
+              <p className="text-xs text-retro-gray dark:text-white/70 font-medium leading-relaxed">
+                Engineered Wickes RMS (100K+ daily transactions), centralized Stock Master, cut Lambda receipt latency 30x, and reduced MTTR by 30% at 99.9% SLA.
+              </p>
+            </div>
+          )}
+
+          <div className="pt-4 border-t border-retro-black/10 dark:border-white/10">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="text-[10px] uppercase tracking-[0.25em] font-extrabold text-retro-orange">
+                Merged Open Source
+              </span>
+              <Link
+                to="/achievements"
+                className="text-xs font-extrabold text-retro-orange hover:underline"
+              >
+                All Achievements →
+              </Link>
+            </div>
+            <div className="space-y-2.5">
+              {topOss.map((oss) => (
+                <a
+                  key={oss.project}
+                  href={oss.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-retro-black/[0.03] dark:bg-white/[0.03] border border-retro-black/10 dark:border-white/5 hover:border-retro-orange/30 transition-colors"
+                >
+                  <span className="text-xs font-extrabold text-retro-black dark:text-white">
+                    {oss.project}
+                  </span>
+                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    {oss.badge}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
     </motion.div>
   );
 };

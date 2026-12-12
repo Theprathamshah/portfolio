@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 
-// Premium brand vectors for Tech Badges matching mockups exactly
-export const getTechIcon = (name: string) => {
+// Brand vectors for Tech Badges
+const getTechIcon = (name: string) => {
   const key = name.toLowerCase().replace(/[\s./-]/g, '');
 
   switch (key) {

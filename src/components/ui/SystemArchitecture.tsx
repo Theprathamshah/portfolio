@@ -78,6 +78,26 @@ const CloudWatchIcon = () => (
   </svg>
 );
 
+type FlowId = 'all' | 'receipt-api' | 'rms-stock';
+
+const flows: Record<FlowId, { label: string; nodes: string[]; summary: string }> = {
+  all: {
+    label: 'Full System',
+    nodes: ['client', 'api-gateway', 'lambda', 'redis', 'sqs', 'eventbridge', 'mysql', 's3', 'monitoring', 'cloudwatch'],
+    summary: 'Full Production Topology: 100K+ daily transactions, batched MySQL + EventBridge, 99.9% SLA.',
+  },
+  'receipt-api': {
+    label: 'Receipt API (30s → 1s)',
+    nodes: ['client', 'api-gateway', 'lambda', 'mysql', 'eventbridge'],
+    summary: 'Receipt API Flow: Batched MySQL queries + atomic txns + batched EventBridge cut Lambda latency 30x (30s → 1s).',
+  },
+  'rms-stock': {
+    label: 'RMS & Stock Master',
+    nodes: ['client', 'api-gateway', 'lambda', 'redis', 'sqs', 's3', 'monitoring', 'cloudwatch'],
+    summary: 'RMS & Stock Master Flow: 100K+ daily order txns, SQS DLQ retries, Step Functions orchestration & 99.9% SLA monitoring.',
+  },
+};
+
 interface NodeProps {
   id: string;
   name: string;
@@ -87,6 +107,7 @@ interface NodeProps {
   hoverShadowClass: string;
   icon: React.ReactNode;
   active: boolean;
+  dimmed: boolean;
   onInspect: (id: string) => void;
   onHoverEnd: () => void;
   floatDelay: number;
@@ -101,6 +122,7 @@ const Node = ({
   hoverShadowClass,
   icon,
   active,
+  dimmed,
   onInspect,
   onHoverEnd,
   floatDelay,
@@ -108,7 +130,9 @@ const Node = ({
   <motion.button
     type="button"
     style={{ left, top }}
-    className="absolute w-[15%] max-w-[110px] aspect-[1.15] z-10 focus:outline-none"
+    className={`absolute w-[15%] max-w-[110px] aspect-[1.15] z-10 focus:outline-none transition-opacity duration-300 ${
+      dimmed ? 'opacity-30' : 'opacity-100'
+    }`}
     onMouseEnter={() => onInspect(id)}
     onMouseLeave={onHoverEnd}
     onFocus={() => onInspect(id)}
@@ -127,7 +151,7 @@ const Node = ({
     <div
       className={`w-full h-full glass-card flex flex-col items-center justify-center p-2 text-center cursor-pointer transition-all duration-300 relative select-none ${
         active
-          ? `border-retro-orange/60 scale-[1.03] shadow-lg ${hoverShadowClass}`
+          ? `border-retro-orange/70 scale-[1.03] shadow-lg ${hoverShadowClass}`
           : 'hover:border-retro-orange/30 shadow-md'
       }`}
     >
@@ -145,7 +169,8 @@ const Node = ({
 );
 
 export const SystemArchitecture = () => {
-  const [selectedNode, setSelectedNode] = useState<string | null>('lambda');
+  const [activeFlow, setActiveFlow] = useState<FlowId>('all');
+  const [selectedNode, setSelectedNode] = useState<string | null>(null);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const activeNode = hoveredNode ?? selectedNode;
 
@@ -262,8 +287,13 @@ export const SystemArchitecture = () => {
     },
   ];
 
+  const allowedNodes = flows[activeFlow].nodes;
+  const activeDetails = activeNode
+    ? nodes.find((n) => n.id === activeNode)?.details
+    : flows[activeFlow].summary;
+
   return (
-    <div className="w-full relative bg-white dark:bg-retro-black border border-retro-black/[0.08] dark:border-white/[0.08] rounded-[24px] shadow-[0_8px_32px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.25)] p-6 flex flex-col justify-between aspect-[1.5] min-h-[380px] md:min-h-[420px] select-none z-10">
+    <div className="w-full relative bg-white dark:bg-retro-black border border-retro-black/[0.08] dark:border-white/[0.08] rounded-[24px] shadow-[0_8px_32px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.25)] p-5 md:p-6 flex flex-col justify-between aspect-[1.45] min-h-[400px] md:min-h-[440px] select-none z-10">
       <style>{`
         @keyframes flow {
           to {
@@ -276,26 +306,40 @@ export const SystemArchitecture = () => {
         }
       `}</style>
 
-      {/* Header Bar */}
-      <div className="flex items-center justify-between border-b border-retro-black/5 dark:border-white/5 pb-3">
+      {/* Header Bar + Flow Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-retro-black/5 dark:border-white/5 pb-3">
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-retro-orange/20 flex items-center justify-center">
             <div className="w-1.5 h-1.5 rounded-full bg-retro-orange animate-ping" />
           </div>
           <span className="text-[10px] md:text-xs font-bold text-retro-black dark:text-white uppercase tracking-wider">
-            Distributed System Architecture
+            Production Architecture
           </span>
         </div>
-        <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-[9px] md:text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-            99.9% SLA Operational
-          </span>
+
+        <div className="flex items-center gap-1 flex-wrap">
+          {(Object.keys(flows) as FlowId[]).map((flowKey) => (
+            <button
+              key={flowKey}
+              type="button"
+              onClick={() => {
+                setActiveFlow(flowKey);
+                setSelectedNode(null);
+              }}
+              className={`px-2.5 py-1 rounded-full text-[9px] md:text-[10px] font-bold transition-colors cursor-pointer ${
+                activeFlow === flowKey
+                  ? 'bg-retro-orange text-white'
+                  : 'bg-retro-black/5 dark:bg-white/5 text-retro-gray dark:text-white/60 hover:text-retro-orange'
+              }`}
+            >
+              {flows[flowKey].label}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* SVG Canvas Flow lines */}
-      <div className="flex-1 relative w-full h-full min-h-[250px] md:min-h-[300px] mt-4">
+      <div className="flex-1 relative w-full h-full min-h-[250px] md:min-h-[295px] mt-4">
         <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 100 100" preserveAspectRatio="none">
           <path d="M 11.5 45.5 L 22 45.5" stroke="currentColor" className="text-retro-black/[0.08] dark:text-white/[0.03]" strokeWidth="1.5" fill="none" />
           <path d="M 11.5 45.5 L 22 45.5" stroke="#ff6b35" strokeWidth="1.5" fill="none" className="flowing-line" />
@@ -328,7 +372,6 @@ export const SystemArchitecture = () => {
           <path d="M 83.5 49.5 L 83.5 72" stroke="#f97316" strokeWidth="1.5" fill="none" className="flowing-line" style={{ animationDelay: '0.5s' }} />
         </svg>
 
-        {/* Nodes Grid */}
         {nodes.map((node) => (
           <Node
             key={node.id}
@@ -340,6 +383,7 @@ export const SystemArchitecture = () => {
             hoverShadowClass={node.hoverShadowClass}
             icon={node.icon}
             active={activeNode === node.id}
+            dimmed={!allowedNodes.includes(node.id)}
             onInspect={(id) => {
               setSelectedNode(id);
               setHoveredNode(id);
@@ -353,26 +397,15 @@ export const SystemArchitecture = () => {
       {/* Docs tooltip block */}
       <div className="min-h-[48px] border-t border-retro-black/5 dark:border-white/5 pt-3 flex items-center justify-center">
         <AnimatePresence mode="wait">
-          {activeNode ? (
-            <motion.p
-              key={activeNode}
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -5 }}
-              className="text-[10px] md:text-xs text-retro-gray dark:text-white/80 text-center font-medium max-w-[92%]"
-            >
-              {nodes.find((n) => n.id === activeNode)?.details}
-            </motion.p>
-          ) : (
-            <motion.p
-              key="default"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.4 }}
-              className="text-[10px] md:text-xs text-retro-gray/50 dark:text-white/30 text-center select-none"
-            >
-              Hover or tap any node to inspect system flow logs.
-            </motion.p>
-          )}
+          <motion.p
+            key={activeNode ?? activeFlow}
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -5 }}
+            className="text-[10px] md:text-xs text-retro-gray dark:text-white/80 text-center font-medium max-w-[94%]"
+          >
+            {activeDetails}
+          </motion.p>
         </AnimatePresence>
       </div>
     </div>

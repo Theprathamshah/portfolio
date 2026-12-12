@@ -35,6 +35,17 @@ export interface OpenSourceContribution {
   description: string;
 }
 
+export interface EngineeringNote {
+  id: string;
+  tag: string;
+  title: string;
+  metric: string;
+  summary: string;
+  bullets: string[];
+  link?: string;
+  linkLabel?: string;
+}
+
 export interface LeetCodeFallback {
   tier: string;
   rating: number;
@@ -62,6 +73,13 @@ export interface SocialLink {
   icon: string;
 }
 
+export interface ProjectCaseStudy {
+  problem: string;
+  architecture: string[];
+  tradeoff: string;
+  outcome: string;
+}
+
 export interface Project {
   title: string;
   description: string;
@@ -71,5 +89,11 @@ export interface Project {
   link?: string;
   github?: string;
   image?: string;
+  blueprint?: {
+    metric: string;
+    subtitle: string;
+    flow: string[];
+  };
+  caseStudy?: ProjectCaseStudy;
   featured?: boolean;
 }

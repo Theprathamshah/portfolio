@@ -1,5 +1,6 @@
 import type {
   Education,
+  EngineeringNote,
   Experience,
   LeetCodeFallback,
   OpenSourceContribution,
@@ -19,6 +20,51 @@ export const heroImpactMetrics = [
   { value: '2,030', label: 'LeetCode Knight', sublabel: 'Top 2.26% • 960+ solved' },
 ];
 
+export const engineeringNotes: EngineeringNote[] = [
+  {
+    id: 'lambda-30x',
+    tag: 'Performance Engineering',
+    title: 'Cutting AWS Lambda Latency from 30s to 1s',
+    metric: '30x Speedup',
+    summary:
+      'Eliminated sequential database and event-bus round trips in a production receipt-processing API without sacrificing transactional integrity.',
+    bullets: [
+      'Replaced row-by-row MySQL writes with batched queries inside atomic transactions.',
+      'Switched individual event emissions to batched EventBridge PutEvents calls.',
+      'Preserved all-or-nothing consistency under peak retail traffic.',
+    ],
+  },
+  {
+    id: 'scattermerge-loom',
+    tag: 'Concurrency & Resilience',
+    title: 'ScatterMerge: Non-Blocking Aggregation with Virtual Threads',
+    metric: 'Project Loom',
+    summary:
+      'Built an API aggregator and webhook dispatcher that handles slow upstream partner APIs without exhausting servlet threads.',
+    bullets: [
+      'Parallelized downstream HTTP calls via Scatter-Gather using Java Virtual Threads and CompletableFuture.',
+      'Enforced strict timeout budgets with automatic fallback responses.',
+      'Secured async webhook delivery with exponential backoff retries and HMAC-SHA256 signatures.',
+    ],
+    link: 'https://github.com/Theprathamshah/ScatterMerge',
+    linkLabel: 'Inspect Source',
+  },
+  {
+    id: 'oss-cncf-spring',
+    tag: 'Open Source Internals',
+    title: 'Virtual Threads in Spring Cloud AWS & Rendering Fix in CNCF Backstage',
+    metric: '2 Merged PRs',
+    summary:
+      'Upstreamed production fixes into widely used Java cloud and CNCF developer-portal ecosystems.',
+    bullets: [
+      'Spring Cloud AWS (#1695): Wired Java 21+ Virtual Threads support into SQS listener container auto-configuration.',
+      'CNCF Backstage (#35399): Eliminated infinite re-renders in Catalog EntitySwitch using async predicate caching + regression tests.',
+    ],
+    link: 'https://github.com/awspring/spring-cloud-aws/pull/1695',
+    linkLabel: 'View PR #1695',
+  },
+];
+
 export const featuredProjects: Project[] = [
   {
     title: 'ScatterMerge',
@@ -31,6 +77,19 @@ export const featuredProjects: Project[] = [
     github: 'https://github.com/Theprathamshah/ScatterMerge',
     image: '/projects/scattermerge.webp',
     featured: true,
+    caseStudy: {
+      problem:
+        'Aggregating multiple third-party partner APIs sequentially caused tail-latency spikes and platform thread starvation under concurrent traffic.',
+      architecture: [
+        'Scatter-Gather gateway executing fan-out requests concurrently via Java Virtual Threads and CompletableFuture.',
+        'Per-dependency timeout budgets with graceful fallback payloads so one slow partner never blocks the whole response.',
+        'Asynchronous webhook dispatcher signing payloads with HMAC-SHA256 and retrying transient failures with exponential backoff.',
+      ],
+      tradeoff:
+        'Used Virtual Threads with bounded timeouts instead of reactive WebFlux pipelines to keep debugging, stack traces, and Spring Boot integration straightforward.',
+      outcome:
+        'Eliminated HTTP thread starvation under concurrency and verified failure/timeout paths end-to-end with WireMock and Docker.',
+    },
   },
   {
     title: 'Voxi',
@@ -44,6 +103,46 @@ export const featuredProjects: Project[] = [
     github: 'https://github.com/Theprathamshah/voxi',
     image: '/projects/voxi.webp',
     featured: true,
+    caseStudy: {
+      problem:
+        'Server-side FFmpeg and neural noise suppression pipelines require expensive GPU/CPU workers and large media uploads before processing even starts.',
+      architecture: [
+        'Compiled FFmpeg and RNNoise directly into WebAssembly so audio extraction and denoising execute inside the user browser.',
+        'Kept the server thin with Next.js, Supabase auth/storage metadata, and Stripe billing.',
+      ],
+      tradeoff:
+        'Shifted compute to the browser memory budget instead of cloud workers—eliminating media transfer latency and GPU bills while requiring careful WASM heap cleanup.',
+      outcome:
+        'Achieved 24x real-time processing speed (60 seconds of audio denoised in 2.5 seconds) at zero server-side GPU cost.',
+    },
+  },
+  {
+    title: 'Replenishment & Stock Master Engine',
+    description:
+      'Distributed inventory source-of-truth & RMS processing 100,000+ daily order transactions for Wickes.',
+    longDescription:
+      'Engineered a Replenishment Management System (RMS) and centralized Stock Master architecture for a major UK retail client (Wickes), synchronizing inventory state across downstream services at 99.9% SLA and cutting Lambda receipt-processing latency 30x.',
+    tech: ['Java', 'Spring Boot', 'AWS Lambda', 'EventBridge', 'SQS', 'MySQL', 'Microservices'],
+    impact: '100K+ daily order transactions • 30x Lambda speedup (30s → 1s) • 99.9% SLA.',
+    blueprint: {
+      metric: '100K+ Txns / Day',
+      subtitle: 'Wickes Production RMS & Stock Master',
+      flow: ['Order Events', 'RMS Engine', 'Stock Master', 'EventBridge Sync'],
+    },
+    featured: true,
+    caseStudy: {
+      problem:
+        'Fragmented inventory updates across retail services risked stock drift, while receipt processing took 30s per Lambda invocation due to unbatched DB and event calls.',
+      architecture: [
+        'Centralized Stock Master as the single source of truth for organization-wide inventory.',
+        'Batched MySQL queries inside atomic transactions and switched to batched EventBridge integration.',
+        'Hardened critical flows with P1/P2 observability and stakeholder runbooks.',
+      ],
+      tradeoff:
+        'Accepted micro-batching boundaries inside the receipt pipeline to cut network round-trips 30x without losing atomic commit guarantees.',
+      outcome:
+        'Supported 100,000+ daily order transactions at 99.9% SLA, cut receipt API latency from 30s to 1s, and reduced incident MTTR by 30%.',
+    },
   },
   {
     title: 'Event-Driven ETL & Dependency Graph',
@@ -55,6 +154,40 @@ export const featuredProjects: Project[] = [
     impact: 'Monitored and synchronized 50,000+ daily product updates with graph-based observability.',
     image: '/projects/etl.webp',
     featured: true,
+    caseStudy: {
+      problem:
+        'With 50,000+ daily product metadata updates flowing through decoupled event-driven backends, tracing upstream/downstream failures across services was slow.',
+      architecture: [
+        'Orchestrated serverless ETL stages with AWS Lambda, Step Functions, and EventBridge.',
+        'Built a graph-based dependency visualization tool wired directly to event-driven backend metadata.',
+      ],
+      tradeoff:
+        'Maintained asynchronous decoupling via EventBridge while introducing a shared dependency metadata contract so operators could trace lineage.',
+      outcome:
+        'Improved metadata monitoring and operational visibility across 50,000+ daily product updates.',
+    },
+  },
+  {
+    title: 'Distributed Stock Migration',
+    description:
+      'Migrated 25 million stock records with zero downtime using AWS Step Functions and Stock Master sync.',
+    longDescription:
+      'Engineered a resilient migration strategy to move 25 million stock records from legacy systems to a centralized Stock Master microservices architecture, ensuring transactional integrity, zero downtime, and 99.9% reliability.',
+    tech: ['Java', 'AWS Step Functions', 'S3', 'SQS', 'Microservices'],
+    impact: 'Zero-downtime migration of 25M records with event-driven consistency.',
+    image: '/projects/migration.webp',
+    caseStudy: {
+      problem:
+        'Legacy stock data needed to move to modern microservices without halting live store operations or losing inventory accuracy.',
+      architecture: [
+        'Chunked S3-staged extraction orchestrated by AWS Step Functions with SQS buffering.',
+        'Idempotent consumer writes with Dead Letter Queues and backoff retries for failed batches.',
+      ],
+      tradeoff:
+        'Chose staged Step Functions orchestration with idempotent upserts over a risky big-bang cutover, enabling safe pause/resume.',
+      outcome:
+        'Migrated 25 million stock records with zero downtime and full data integrity.',
+    },
   },
   {
     title: 'FreeChess Engine',
@@ -68,27 +201,18 @@ export const featuredProjects: Project[] = [
     github: 'https://github.com/Theprathamshah/Freechess',
     image: '/projects/freechess.webp',
     featured: true,
-  },
-  {
-    title: 'Distributed Stock Migration',
-    description:
-      'Migrated 25 million stock records with zero downtime using AWS Step Functions and Stock Master sync.',
-    longDescription:
-      'Engineered a resilient migration strategy to move 25 million stock records from legacy systems to a centralized Stock Master microservices architecture, ensuring transactional integrity, zero downtime, and 99.9% reliability.',
-    tech: ['Java', 'AWS Step Functions', 'S3', 'SQS', 'Microservices'],
-    impact: 'Zero-downtime migration of 25M records with event-driven consistency.',
-    image: '/projects/migration.webp',
-  },
-  {
-    title: 'BigInt C++ Library',
-    description:
-      'High-performance library for arbitrary-precision arithmetic on numbers exceeding 10^18.',
-    longDescription:
-      'Developed a robust C++ library for handling extremely large mathematical operations using string-based storage. Implemented optimized algorithms for addition, subtraction, multiplication, division, and modulo.',
-    tech: ['C++', 'Algorithms', 'Data Structures', 'String Manipulation'],
-    impact: 'Enabled precise math operations with overflow-safe execution.',
-    github: 'https://github.com/Theprathamshah/BigInt',
-    image: '/projects/bigint.webp',
+    caseStudy: {
+      problem:
+        'Standard chess analysis boards show raw centipawn numbers without translating tactical ideas into spoken, beginner-friendly explanations.',
+      architecture: [
+        'Integrated Stockfish engine evaluation in React + TypeScript with move-validation state.',
+        'Added a custom move-explanation layer backed by the browser Web Speech API.',
+      ],
+      tradeoff:
+        'Ran Stockfish and speech synthesis client-side for instant zero-latency feedback without backend session state.',
+      outcome:
+        'Delivered an interactive chess analysis platform with real-time evaluation and voice commentary.',
+    },
   },
 ];
 
