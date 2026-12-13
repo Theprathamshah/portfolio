@@ -63,14 +63,9 @@ export const Experience = () => {
                     {exp.company}
                   </h2>
                   {exp.current && (
-                    <motion.span
-                      initial={{ scale: 0 }}
-                      whileInView={{ scale: 1 }}
-                      viewport={{ once: true }}
-                      className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-retro-orange/10 text-retro-orange border border-retro-orange/20"
-                    >
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-retro-orange/10 text-retro-orange">
                       Current
-                    </motion.span>
+                    </span>
                   )}
                 </div>
                 <p className="text-lg font-bold text-retro-gray/80 dark:text-white/70">
@@ -125,9 +120,7 @@ export const Experience = () => {
         >
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div>
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.2em] text-retro-orange mb-2">
-                Education
-              </span>
+              <span className="inline-block text-sm font-semibold text-retro-orange mb-1">Education</span>
               <h2 className="text-xl font-extrabold text-retro-black dark:text-white">
                 {education.degree}
               </h2>

@@ -52,7 +52,7 @@ export const Hero = () => {
           <motion.div {...fadeUp(0.1)} className="flex flex-col gap-3 mb-6">
             <p className="text-sm font-semibold text-retro-orange">Hi, I'm Pratham Shah</p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-retro-black dark:text-white leading-[1.08] tracking-tight">
-              I build <span className="text-retro-orange text-glow">scalable</span> distributed systems.
+              I build <span className="text-retro-orange">scalable</span> distributed systems.
             </h1>
           </motion.div>
 

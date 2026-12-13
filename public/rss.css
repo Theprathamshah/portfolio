@@ -36,7 +36,7 @@ channel::before {
   border: 1px solid rgb(255 107 53 / 0.35);
   border-radius: 0.75rem;
   background: rgb(255 107 53 / 0.08);
-  content: "This is an RSS feed. Copy this page's address into a feed reader (Feedly, Inoreader, NetNewsWire, Readwise Reader) to get new posts automatically. To read the posts, go to the blog at prathamshah.netlify.app/blog.";
+  content: "This is an RSS feed. Copy this page's address into a feed reader (Feedly, Inoreader, NetNewsWire, Readwise Reader) to get new posts automatically. To read the posts on the website, open the /blog page of the site this feed came from.";
 }
 
 channel > title {

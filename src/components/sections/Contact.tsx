@@ -74,14 +74,6 @@ export const Contact = () => {
       className="w-full max-w-6xl mx-auto"
     >
       <div className="text-center mb-12 select-none">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="inline-block px-4 py-1 rounded-full bg-retro-black/5 dark:bg-white/5 text-[10px] font-bold text-retro-orange border border-retro-black/10 dark:border-white/10 mb-4 uppercase tracking-[0.2em]"
-        >
-          Contact Me
-        </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -254,7 +246,7 @@ export const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-bold uppercase tracking-wider">Name</div>
+                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-semibold">Name</div>
                   <div className="font-extrabold text-retro-black dark:text-white">Pratham Shah</div>
                 </div>
               </div>
@@ -266,7 +258,7 @@ export const Contact = () => {
                   </svg>
                 </div>
                 <div className="break-all">
-                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-bold uppercase tracking-wider">Email</div>
+                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-semibold">Email</div>
                   <a href={`mailto:${contactInfo.email}`} className="font-bold text-retro-orange hover:underline">
                     {contactInfo.email}
                   </a>
@@ -281,14 +273,14 @@ export const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-bold uppercase tracking-wider">Location</div>
+                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-semibold">Location</div>
                   <div className="font-extrabold text-retro-black dark:text-white">{contactInfo.location}</div>
                 </div>
               </div>
             </div>
 
             <div className="mt-8 pt-6 border-t border-retro-black/5 dark:border-white/5 select-none">
-              <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-4 font-bold uppercase tracking-wider">Follow Me</div>
+              <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-4 font-semibold">Follow Me</div>
               <div className="flex flex-wrap gap-3">
                 {socialLinks.map((link) => {
                   const Icon = iconMap[link.icon as keyof typeof iconMap];

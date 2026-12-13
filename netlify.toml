@@ -5,6 +5,8 @@
 [build.environment]
   NODE_VERSION = "20"
   SECRETS_SCAN_OMIT_KEYS = "VITE_WEB3FORMS_ACCESS_KEY"
+  # Umami analytics (scripts/prerender.mjs). Public by design: it appears in every page's HTML.
+  UMAMI_WEBSITE_ID = "f20424fd-28f1-4ff6-a3dc-375f86d55255"
 
 # No SPA catch-all redirect: every route is pre-rendered to its own index.html,
 # and Netlify serves dist/404.html with a real 404 status for anything else.

@@ -6,10 +6,15 @@
  */
 
 import { posts } from './blog';
+import { experiences, profiles, socialLinks } from './portfolio';
 
+/**
+ * The site's public origin, used for canonical URLs, the sitemap, robots.txt, the RSS feed and
+ * preview images. To move to a custom domain, change this one line (see README, "Custom domain").
+ */
 export const siteUrl = 'https://prathamshah.netlify.app';
-export const defaultOgImage = `${siteUrl}/og-image.jpg`;
 export const siteName = 'Pratham Shah';
+export const jobTitle = 'Backend & Distributed Systems Engineer';
 
 export interface RouteMeta {
   path: string;
@@ -20,8 +25,11 @@ export interface RouteMeta {
   /** Sitemap priority, 0–1. */
   priority?: number;
   /** Blog posts are Open Graph "article"s with publish dates. */
-  article?: { published: string; modified?: string; tags: string[] };
+  article?: { published: string; modified?: string; tags: string[]; readingMinutes: number };
 }
+
+/** Where the build writes the route's 1200×630 preview image (see scripts/og-image.mjs). */
+export const ogImagePath = (path: string) => (path === '/' ? '/og/home.png' : `/og${path}.png`);
 
 const staticRoutes: RouteMeta[] = [
   {
@@ -49,14 +57,14 @@ const staticRoutes: RouteMeta[] = [
     path: '/tech',
     title: 'Tech Stack | Pratham Shah',
     description:
-      'Java, Spring Boot, Node.js and AWS (Lambda, EventBridge, SQS, Step Functions), plus React, Next.js and WebAssembly on the frontend.',
+      'The tools Pratham Shah has used in production (Java, Spring Boot, AWS Lambda, EventBridge, SQS, Step Functions, MySQL) and in personal projects, with where each was used.',
     priority: 0.7,
   },
   {
     path: '/achievements',
     title: 'Achievements | Pratham Shah',
     description:
-      'Merged open-source PRs to Spring Cloud AWS and CNCF Backstage, LeetCode Knight (2,030 rating), and GitHub activity.',
+      'Merged open-source PRs to Spring Cloud AWS and CNCF Backstage, LeetCode Knight (2,030 contest rating), and GitHub activity.',
     priority: 0.8,
   },
   {
@@ -82,7 +90,7 @@ const postMeta: RouteMeta[] = posts.map((post) => ({
   title: `${post.title} | Pratham Shah`,
   description: post.description,
   priority: 0.7,
-  article: { published: post.date, modified: post.updated, tags: post.tags },
+  article: { published: post.date, modified: post.updated, tags: post.tags, readingMinutes: post.readingMinutes },
 }));
 
 /** Every pre-rendered route. Drafts are excluded in production builds (see data/blog.ts). */
@@ -98,4 +106,49 @@ export const notFoundMeta: RouteMeta = {
 export const getRouteMeta = (pathname: string): RouteMeta => {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   return routeMeta.find((r) => r.path === normalized) ?? notFoundMeta;
+};
+
+const absolute = (path: string) => (path === '/' ? `${siteUrl}/` : `${siteUrl}${path}`);
+
+const person = {
+  '@type': 'Person',
+  '@id': `${siteUrl}/#person`,
+  name: siteName,
+  url: `${siteUrl}/`,
+  jobTitle,
+  worksFor: experiences[0] ? { '@type': 'Organization', name: experiences[0].company } : undefined,
+  sameAs: [...new Set([...socialLinks.map((l) => l.url), ...profiles.map((p) => p.link)])],
+  knowsAbout: ['Java', 'Spring Boot', 'AWS', 'Event-driven architecture', 'Distributed systems', 'Node.js'],
+};
+
+/**
+ * schema.org JSON-LD for a route: Person and WebSite on the home page, BlogPosting on posts.
+ * Helps search engines show the right name, title and profiles for the site.
+ */
+export const structuredData = (meta: RouteMeta): object | null => {
+  if (meta.path === '/') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        person,
+        { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: siteName, publisher: { '@id': person['@id'] } },
+      ],
+    };
+  }
+  if (meta.article) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: meta.title.replace(/ \| Pratham Shah$/, ''),
+      description: meta.description,
+      url: absolute(meta.path),
+      mainEntityOfPage: absolute(meta.path),
+      image: `${siteUrl}${ogImagePath(meta.path)}`,
+      datePublished: meta.article.published,
+      dateModified: meta.article.modified ?? meta.article.published,
+      keywords: meta.article.tags.join(', '),
+      author: { '@type': 'Person', '@id': person['@id'], name: siteName, url: `${siteUrl}/` },
+    };
+  }
+  return null;
 };

@@ -57,22 +57,39 @@ npm run preview
 
 ### Personal Information
 Edit `src/data/portfolio.ts` to update:
-- Tech stack categories and items
+- Projects (`kind: 'production'` or `'personal'`; `blueprint` draws the architecture flow on cards without a screenshot)
+- Skills, each with where it was used (`skills`)
 - Work experience entries
-- Profile cards (GitHub, LeetCode)
+- Profile cards (GitHub, LeetCode, Chess.com)
 - Social links
 
 ### Styling
-- Colors: `tailwind.config.js` - modify the `neon` and `dark` color palettes
-- Fonts: Update Google Fonts link in `index.html`
-- Animations: Modify Framer Motion variants in components
+- Colors: the `retro` palette in `tailwind.config.js`
+- Fonts: Inter and JetBrains Mono, self-hosted via `@fontsource` (imported in `src/main.tsx`)
+- Animations: Framer Motion in the components; turned off for visitors who prefer reduced motion
 
 ### SEO
-Update meta tags in `index.html`:
-- Title
-- Description
-- Open Graph tags
-- Twitter card tags
+Titles and descriptions for every page live in `src/data/seo.ts`. The build turns them into each page's
+`<title>`, description, canonical URL, Open Graph/Twitter tags, a generated preview image (`dist/og/*.png`,
+drawn by `scripts/og-image.mjs`) and JSON-LD (Person and WebSite on the home page, BlogPosting on posts).
+Check a deployed page with https://www.opengraph.xyz and https://search.google.com/test/rich-results.
+
+### Custom domain
+1. Buy the domain, then in Netlify: Site configuration → Domain management → Add a domain. Follow its DNS
+   instructions (Netlify DNS, or an `A`/`CNAME` record at your registrar). HTTPS is issued automatically.
+2. Set the new domain as the primary domain, so `*.netlify.app` redirects to it.
+3. Change `siteUrl` in `src/data/seo.ts` to the new origin (for example `https://prathamshah.dev`) and deploy.
+   Canonical URLs, the sitemap, `robots.txt`, the RSS feed, preview images and analytics all follow it.
+4. In Google Search Console, add the new domain and submit `/sitemap.xml`.
+
+### Analytics (Umami)
+Analytics are off unless `UMAMI_WEBSITE_ID` is set at build time. To turn them on:
+1. Create a website in Umami Cloud (cloud.umami.is) or your own Umami instance, with the site's domain.
+2. In Netlify: Site configuration → Environment variables, add `UMAMI_WEBSITE_ID` (and `UMAMI_SCRIPT_URL` if
+   self-hosting), then redeploy.
+
+The script only counts visits on the domain in `siteUrl`, so deploy previews and localhost aren't counted.
+Umami uses no cookies, so no cookie banner is needed.
 
 ## Netlify Deployment
 
@@ -123,7 +140,7 @@ Update meta tags in `index.html`:
 
 ```
 portfolio/
-├── public/                  # favicon, og-image, resume.pdf, project images, robots/sitemap
+├── public/                  # favicon, resume.pdf, project screenshots, rss.css
 ├── src/
 │   ├── components/
 │   │   ├── layout/          # Layout (page shell, transitions), Navbar
@@ -134,12 +151,13 @@ portfolio/
 │   ├── data/portfolio.ts    # All site content
 │   ├── data/seo.ts          # Per-route titles/descriptions (drives pre-rendering)
 │   ├── entry-server.tsx     # Build-time renderer
-│   ├── hooks/               # useGitHubData, useFocusTrap
+│   ├── hooks/               # useFocusTrap
 │   ├── types/index.ts
 │   ├── App.tsx              # Routes
 │   └── main.tsx
 ├── content/blog/            # Blog posts (Markdown)
-├── scripts/prerender.mjs     # Build-time pre-rendering, 404.html, sitemap.xml, rss.xml
+├── scripts/prerender.mjs     # Build-time pre-rendering, 404.html, sitemap, robots.txt, rss.xml
+├── scripts/og-image.mjs      # Link-preview image for each page (satori + sharp)
 ├── scripts/vite-plugin-blog.ts  # Markdown → HTML + syntax highlighting at build time
 ├── index.html               # HTML template + pre-paint theme script
 └── netlify.toml             # Headers, cache rules
@@ -177,7 +195,7 @@ canonical URL there to the post's URL on this site, so search engines credit you
 1. `tsc -b`: type-check
 2. `vite build`: client bundle into `dist/`
 3. `vite build --ssr src/entry-server.tsx`: a throwaway server bundle into `dist-ssr/`
-4. `node scripts/prerender.mjs`: renders every route listed in `src/data/seo.ts` (including published blog posts) to `dist/<route>/index.html` with its own title, description, canonical URL and Open Graph/Twitter tags; writes `dist/404.html`, `dist/sitemap.xml` and `dist/rss.xml`; deletes `dist-ssr/`
+4. `node scripts/prerender.mjs`: renders every route listed in `src/data/seo.ts` (including published blog posts) to `dist/<route>/index.html` with its own title, description, canonical URL, Open Graph/Twitter tags, preview image and JSON-LD; writes `dist/404.html`, `dist/sitemap.xml`, `dist/robots.txt` and `dist/rss.xml`; adds the Umami script if configured; deletes `dist-ssr/`
 
 In the browser, `main.tsx` hydrates the pre-rendered HTML. Netlify serves `404.html` with a real 404 status for unknown paths, so there is no SPA catch-all redirect.
 
@@ -191,6 +209,8 @@ In the browser, `main.tsx` hydrates the pre-rendered HTML. Netlify serves `404.h
 | --- | --- |
 | `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms key for the contact form (public by design) |
 | `VITE_RESUME_URL` | Optional; overrides `/resume.pdf` |
+| `UMAMI_WEBSITE_ID` | Optional; turns on Umami analytics (build time) |
+| `UMAMI_SCRIPT_URL` | Optional; Umami script URL for a self-hosted instance (default: Umami Cloud) |
 
 ## License
 

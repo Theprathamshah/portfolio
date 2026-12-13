@@ -1,13 +1,13 @@
-export interface TechItem {
+export interface Skill {
   name: string;
+  /** Where it was used: concrete evidence, not a proficiency rating. */
+  usedIn: string;
 }
 
-export interface TechCategory {
-  title: string;
-  description: string;
-  icon: 'circuit-board' | 'server' | 'palette';
-  bottomLabel: string;
-  items: TechItem[];
+export interface SkillGroups {
+  production: Skill[];
+  projects: Skill[];
+  practices: string[];
 }
 
 export interface Experience {
@@ -33,17 +33,6 @@ export interface OpenSourceContribution {
   badge: string;
   url: string;
   description: string;
-}
-
-export interface EngineeringNote {
-  id: string;
-  tag: string;
-  title: string;
-  metric: string;
-  summary: string;
-  bullets: string[];
-  link?: string;
-  linkLabel?: string;
 }
 
 export interface LeetCodeStats {
@@ -118,11 +107,12 @@ export interface Project {
   link?: string;
   github?: string;
   image?: string;
+  /** production: day-job work (no public code). personal: own projects with code or a live app. */
+  kind: 'production' | 'personal';
   blueprint?: {
-    metric: string;
+    metric?: string;
     subtitle: string;
     flow: string[];
   };
   caseStudy?: ProjectCaseStudy;
-  featured?: boolean;
 }

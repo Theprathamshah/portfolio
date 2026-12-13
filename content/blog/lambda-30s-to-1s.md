@@ -3,6 +3,7 @@ title: "Cutting a Lambda receipt API from 30 seconds to 1"
 description: "How batching MySQL writes and EventBridge events, without giving up atomic transactions, made a production receipt-processing API 30x faster."
 date: 2026-12-13
 tags: [aws, lambda, performance, mysql, eventbridge]
+project: "Replenishment & Stock Master Engine"
 draft: true
 ---
 

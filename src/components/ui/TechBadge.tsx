@@ -472,7 +472,7 @@ export const TechBadge = ({ name, interactive = true }: TechBadgeProps) => {
 
   if (!interactive) {
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-retro-black/[0.03] dark:bg-white/[0.03] text-retro-gray dark:text-white/75 border border-retro-black/[0.06] dark:border-white/[0.06] select-none">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-retro-black/[0.03] dark:bg-white/[0.03] text-retro-gray dark:text-white/75 border border-retro-black/[0.06] dark:border-white/[0.06] select-none">
         {icon}
         <span>{name}</span>
       </span>
@@ -489,7 +489,7 @@ export const TechBadge = ({ name, interactive = true }: TechBadgeProps) => {
         backgroundColor: 'rgba(255, 107, 53, 0.04)',
       }}
       transition={{ duration: 0.15 }}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-retro-black/[0.03] dark:bg-white/[0.03] text-retro-gray dark:text-white/75 border border-retro-black/[0.06] dark:border-white/[0.06] hover:text-retro-black dark:hover:text-white cursor-default select-none transition-colors"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-retro-black/[0.03] dark:bg-white/[0.03] text-retro-gray dark:text-white/75 border border-retro-black/[0.06] dark:border-white/[0.06] hover:text-retro-black dark:hover:text-white cursor-default select-none transition-colors"
     >
       {icon}
       <span>{name}</span>

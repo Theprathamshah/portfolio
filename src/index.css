@@ -128,17 +128,6 @@
     @apply via-white/5;
   }
 
-  /* Bento Grid Layouts */
-  .bento-grid {
-    @apply grid grid-cols-1 md:grid-cols-4 gap-4;
-    grid-auto-rows: minmax(180px, auto);
-  }
-
-  .bento-span-1 { @apply md:col-span-1 md:row-span-1; }
-  .bento-span-2 { @apply md:col-span-2 md:row-span-2; }
-  .bento-wide { @apply md:col-span-2 md:row-span-1; }
-  .bento-tall { @apply md:col-span-1 md:row-span-2; }
-  .bento-full { @apply md:col-span-full; }
 
   /* Custom Utilities */
   .hide-scrollbar {
@@ -178,13 +167,6 @@
     -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
   }
 
-  .text-glow {
-    text-shadow: 0 0 20px rgba(255, 110, 64, 0.3);
-  }
-
-  html.dark .text-glow {
-    text-shadow: 0 0 25px rgba(255, 110, 64, 0.4);
-  }
 
   .bg-animated-gradient {
     background: linear-gradient(-45deg, #ffe5d9, #fec5bb, #fdf8f5, #fec5bb, #ffe5d9);

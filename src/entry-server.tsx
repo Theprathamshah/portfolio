@@ -6,7 +6,7 @@ import { renderToReadableStream } from 'react-dom/server.browser';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 
-export { routeMeta, notFoundMeta, siteUrl, siteName, defaultOgImage } from './data/seo';
+export { routeMeta, notFoundMeta, siteUrl, siteName, jobTitle, ogImagePath, structuredData } from './data/seo';
 export { posts } from './data/blog';
 export { buildRss } from './data/rss';
 
