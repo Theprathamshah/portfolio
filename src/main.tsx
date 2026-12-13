@@ -31,8 +31,9 @@ const app = (
 )
 
 // Production pages are pre-rendered (scripts/prerender.mjs), so attach to the existing HTML.
-// The dev server serves an empty #root, so render from scratch there.
-if (container.hasChildNodes()) {
+// Render from scratch instead on the dev server (empty #root) and on 404.html, which is served at
+// arbitrary URLs and so can't match what this URL would render.
+if (container.hasChildNodes() && !container.hasAttribute('data-not-found')) {
   hydrateRoot(container, app)
 } else {
   createRoot(container).render(app)

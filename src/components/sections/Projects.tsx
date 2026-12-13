@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { featuredProjects } from '@/data/portfolio';
+import { postsForProject } from '@/data/blog';
+import { Link } from 'react-router-dom';
 import { Project } from '@/types';
 import { ProjectCard } from '../ui/ProjectCard';
 import { TechBadge } from '../ui/TechBadge';
@@ -184,6 +186,21 @@ export const Projects = () => {
                   <p className="text-sm md:text-base text-retro-gray dark:text-white/80 leading-relaxed font-medium">
                     {selectedProject.longDescription}
                   </p>
+                )}
+
+                {postsForProject(selectedProject.title).length > 0 && (
+                  <div className="p-3.5 rounded-xl border border-retro-black/10 dark:border-white/10">
+                    <div className="text-sm font-bold text-retro-black dark:text-white mb-1.5">Read the write-up</div>
+                    <ul className="space-y-1">
+                      {postsForProject(selectedProject.title).map((post) => (
+                        <li key={post.slug}>
+                          <Link to={`/blog/${post.slug}`} className="text-sm font-semibold text-retro-orange hover:underline">
+                            {post.title} →
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
 
                 <div className="flex flex-wrap gap-2">

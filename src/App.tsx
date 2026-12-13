@@ -10,6 +10,8 @@ const Experience = lazy(() => import('./components/sections/Experience').then((m
 const TechStack = lazy(() => import('./components/sections/TechStack').then((m) => ({ default: m.TechStack })));
 const Profiles = lazy(() => import('./components/sections/Profiles').then((m) => ({ default: m.Profiles })));
 const Contact = lazy(() => import('./components/sections/Contact').then((m) => ({ default: m.Contact })));
+const BlogIndex = lazy(() => import('./components/sections/BlogIndex').then((m) => ({ default: m.BlogIndex })));
+const BlogPost = lazy(() => import('./components/sections/BlogPost').then((m) => ({ default: m.BlogPost })));
 const NotFound = lazy(() => import('./components/sections/NotFound').then((m) => ({ default: m.NotFound })));
 
 const Page = ({ children, wide = false }: { children: ReactNode; wide?: boolean }) => (
@@ -34,6 +36,8 @@ function App() {
             <Route path="tech" element={<Page><TechStack /></Page>} />
             <Route path="achievements" element={<Page><Profiles /></Page>} />
             <Route path="contact" element={<Page><Contact /></Page>} />
+            <Route path="blog" element={<Page><BlogIndex /></Page>} />
+            <Route path="blog/:slug" element={<Page><BlogPost /></Page>} />
             <Route path="*" element={<Page><NotFound /></Page>} />
           </Route>
         </Routes>

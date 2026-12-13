@@ -138,10 +138,37 @@ portfolio/
 │   ├── types/index.ts
 │   ├── App.tsx              # Routes
 │   └── main.tsx
-├── scripts/prerender.mjs     # Build-time pre-rendering, 404.html, sitemap.xml
+├── content/blog/            # Blog posts (Markdown)
+├── scripts/prerender.mjs     # Build-time pre-rendering, 404.html, sitemap.xml, rss.xml
+├── scripts/vite-plugin-blog.ts  # Markdown → HTML + syntax highlighting at build time
 ├── index.html               # HTML template + pre-paint theme script
 └── netlify.toml             # Headers, cache rules
 ```
+
+## Writing a blog post
+
+1. Create `content/blog/<slug>.md`. The file name becomes the URL: `/blog/<slug>`.
+2. Start it with frontmatter:
+
+   ```yaml
+   ---
+   title: "Cutting a Lambda receipt API from 30 seconds to 1"
+   description: "One or two sentences. Used in lists, search results and link previews."
+   date: 2026-12-13          # YYYY-MM-DD
+   updated: 2027-01-05       # optional
+   tags: [aws, performance]
+   project: ScatterMerge     # optional: exact project title from portfolio.ts; links the post from that case study
+   draft: true               # drafts show only in `npm run dev` and are stripped from production builds
+   ---
+   ```
+
+3. Write Markdown below it. Fenced code blocks are syntax-highlighted at build time (for example ```` ```java ````).
+   Put images in `public/blog/` and reference them as `/blog/your-image.png`.
+4. Preview with `npm run dev` at `/blog`. Set `draft: false` to publish.
+
+The Blog nav link, the home page's "Latest writing" section, the RSS feed (`/rss.xml`) and the sitemap entries
+appear automatically once at least one post is published. Cross-posting to dev.to, Hashnode or LinkedIn? Set the
+canonical URL there to the post's URL on this site, so search engines credit your copy.
 
 ## How the build works
 
@@ -150,7 +177,7 @@ portfolio/
 1. `tsc -b`: type-check
 2. `vite build`: client bundle into `dist/`
 3. `vite build --ssr src/entry-server.tsx`: a throwaway server bundle into `dist-ssr/`
-4. `node scripts/prerender.mjs`: renders every route listed in `src/data/seo.ts` to `dist/<route>/index.html` with its own title, description, canonical URL and Open Graph/Twitter tags; writes `dist/404.html` and `dist/sitemap.xml`; deletes `dist-ssr/`
+4. `node scripts/prerender.mjs`: renders every route listed in `src/data/seo.ts` (including published blog posts) to `dist/<route>/index.html` with its own title, description, canonical URL and Open Graph/Twitter tags; writes `dist/404.html`, `dist/sitemap.xml` and `dist/rss.xml`; deletes `dist-ssr/`
 
 In the browser, `main.tsx` hydrates the pre-rendered HTML. Netlify serves `404.html` with a real 404 status for unknown paths, so there is no SPA catch-all redirect.
 

@@ -75,6 +75,22 @@ export interface ImpactMetric {
   to: string;
 }
 
+export interface PostMeta {
+  /** From the file name: content/blog/<slug>.md */
+  slug: string;
+  title: string;
+  description: string;
+  /** YYYY-MM-DD */
+  date: string;
+  updated?: string;
+  tags: string[];
+  /** Drafts appear in `npm run dev` only. */
+  draft: boolean;
+  /** Title of a project in portfolio.ts; the post is linked from that project's case study. */
+  project?: string;
+  readingMinutes: number;
+}
+
 export interface ContactInfo {
   email: string;
   location: string;

@@ -7,6 +7,8 @@ import { StaticRouter } from 'react-router-dom';
 import App from './App';
 
 export { routeMeta, notFoundMeta, siteUrl, siteName, defaultOgImage } from './data/seo';
+export { posts } from './data/blog';
+export { buildRss } from './data/rss';
 
 export async function render(url: string): Promise<string> {
   let error: unknown;

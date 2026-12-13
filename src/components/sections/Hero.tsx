@@ -10,6 +10,7 @@ import {
   resumeUrl,
   socialLinks,
 } from '@/data/portfolio';
+import { formatPostDate, posts } from '@/data/blog';
 import { SystemArchitecture } from '../ui/SystemArchitecture';
 import { TechBadge } from '../ui/TechBadge';
 
@@ -205,6 +206,44 @@ export const Hero = () => {
           ))}
         </div>
       </motion.section>
+
+      {/* Latest writing: hidden until the first post is published */}
+      {posts.length > 0 && (
+        <motion.section
+          aria-labelledby="latest-writing"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <h2 id="latest-writing" className="text-2xl md:text-3xl font-extrabold text-retro-black dark:text-white tracking-tight">
+              Latest writing
+            </h2>
+            <Link to="/blog" className="text-sm font-bold text-retro-orange hover:underline shrink-0">
+              All posts →
+            </Link>
+          </div>
+          <ul className="grid md:grid-cols-2 gap-6">
+            {posts.slice(0, 2).map((post) => (
+              <li key={post.slug}>
+                <Link
+                  to={`/blog/${post.slug}`}
+                  className="glass-card p-6 border border-retro-black/10 dark:border-white/10 hover:border-retro-orange/30 transition-colors flex flex-col gap-2 h-full group"
+                >
+                  <span className="text-sm text-retro-gray/80 dark:text-white/60">
+                    <time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.readingMinutes} min read
+                  </span>
+                  <span className="text-xl font-extrabold text-retro-black dark:text-white group-hover:text-retro-orange transition-colors">
+                    {post.title}
+                  </span>
+                  <span className="text-sm text-retro-gray dark:text-white/70 leading-relaxed">{post.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </motion.section>
+      )}
     </div>
   );
 };

@@ -21,3 +21,10 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Served as application/xml (not application/rss+xml) so browsers apply public/rss.css when someone
+# opens the feed directly. Feed readers accept either type.
+[[headers]]
+  for = "/rss.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"

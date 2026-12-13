@@ -3,12 +3,15 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon } from '../ui/Icons';
+import { hasPosts } from '@/data/blog';
 
 const navItems = [
   { label: 'Projects', to: '/projects' },
   { label: 'Experience', to: '/experience' },
   { label: 'Tech Stack', to: '/tech' },
   { label: 'Achievements', to: '/achievements' },
+  // The Blog link appears once at least one post is published (drafts count in dev only).
+  ...(hasPosts ? [{ label: 'Blog', to: '/blog' }] : []),
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -74,7 +77,7 @@ export const Navbar = () => {
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-2">
             {navItems.map((item) => {
-              const isActive = currentPath === item.to;
+              const isActive = currentPath === item.to || currentPath.startsWith(`${item.to}/`);
               return (
                 <li key={item.label}>
                   <Link
@@ -140,7 +143,7 @@ export const Navbar = () => {
             >
               <ul className="flex flex-col py-2">
                 {navItems.map((item) => {
-                  const isActive = currentPath === item.to;
+                  const isActive = currentPath === item.to || currentPath.startsWith(`${item.to}/`);
                   return (
                     <li key={item.label}>
                       <Link

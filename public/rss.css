@@ -1,0 +1,105 @@
+/*
+  Shown when someone opens /rss.xml in a browser. Feed readers ignore it.
+  Plain CSS on XML: browsers dropped XSLT (Chrome 158), so this can't add links or buttons,
+  but it turns the code view into a readable page that explains what the file is.
+  Only applies when the feed is served as application/xml (see netlify.toml).
+*/
+@namespace atom url("http://www.w3.org/2005/Atom");
+
+rss {
+  display: block;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+:root {
+  background: #fafafa;
+}
+
+/* Hide everything, then reveal what a person needs. */
+channel > *,
+item > * {
+  display: none;
+}
+channel,
+item {
+  display: block;
+}
+
+channel::before {
+  display: block;
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(255 107 53 / 0.35);
+  border-radius: 0.75rem;
+  background: rgb(255 107 53 / 0.08);
+  content: "This is an RSS feed. Copy this page's address into a feed reader (Feedly, Inoreader, NetNewsWire, Readwise Reader) to get new posts automatically. To read the posts, go to the blog at prathamshah.netlify.app/blog.";
+}
+
+channel > title {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+channel > description {
+  display: block;
+  margin: 0.5rem 0 2rem;
+  color: #525252;
+}
+
+item {
+  padding: 1.25rem 0;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+}
+item > title {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+item > pubDate {
+  display: block;
+  font-size: 0.85rem;
+  color: #6b6b6b;
+}
+item > description {
+  display: block;
+  margin-top: 0.35rem;
+  color: #3a3a3a;
+}
+item > link {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #e55a2b;
+  word-break: break-all;
+}
+
+atom|link {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  rss,
+  :root {
+    color: #f5f5f5;
+    background: #0a0a0a;
+  }
+  channel > description,
+  item > pubDate {
+    color: #a3a3a3;
+  }
+  item > description {
+    color: #d4d4d4;
+  }
+  item {
+    border-top-color: rgb(255 255 255 / 0.12);
+  }
+  item > link {
+    color: #ff6b35;
+  }
+}

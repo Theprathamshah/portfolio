@@ -5,6 +5,8 @@
  * - Layout: keeps document.title and the description in sync during client-side navigation
  */
 
+import { posts } from './blog';
+
 export const siteUrl = 'https://prathamshah.netlify.app';
 export const defaultOgImage = `${siteUrl}/og-image.jpg`;
 export const siteName = 'Pratham Shah';
@@ -17,9 +19,11 @@ export interface RouteMeta {
   noindex?: boolean;
   /** Sitemap priority, 0–1. */
   priority?: number;
+  /** Blog posts are Open Graph "article"s with publish dates. */
+  article?: { published: string; modified?: string; tags: string[] };
 }
 
-export const routeMeta: RouteMeta[] = [
+const staticRoutes: RouteMeta[] = [
   {
     path: '/',
     title: 'Pratham Shah | Backend & Distributed Systems Engineer',
@@ -62,6 +66,27 @@ export const routeMeta: RouteMeta[] = [
     priority: 0.6,
   },
 ];
+
+const blogIndexMeta: RouteMeta = {
+  path: '/blog',
+  title: 'Writing | Pratham Shah',
+  description:
+    'Notes by Pratham Shah on backend systems, performance work, open source, and the projects he builds.',
+  priority: 0.8,
+  // Pre-rendered either way; kept out of the sitemap and search results until there's something to read.
+  noindex: posts.length === 0,
+};
+
+const postMeta: RouteMeta[] = posts.map((post) => ({
+  path: `/blog/${post.slug}`,
+  title: `${post.title} | Pratham Shah`,
+  description: post.description,
+  priority: 0.7,
+  article: { published: post.date, modified: post.updated, tags: post.tags },
+}));
+
+/** Every pre-rendered route. Drafts are excluded in production builds (see data/blog.ts). */
+export const routeMeta: RouteMeta[] = [...staticRoutes, blogIndexMeta, ...postMeta];
 
 export const notFoundMeta: RouteMeta = {
   path: '/404',
