@@ -17,10 +17,6 @@ export interface Experience {
   duration: string;
   location?: string;
   current?: boolean;
-  /** Short line shown next to the dates on the home page, e.g. a leadership note. */
-  highlight?: string;
-  /** One-sentence summary shown on the home page. */
-  summary?: string;
   achievements: string[];
   skills?: string[];
 }
@@ -69,6 +65,14 @@ export interface ProfileCard {
     label: string;
     value: string;
   }[];
+}
+
+export interface ImpactMetric {
+  value: string;
+  label: string;
+  sublabel: string;
+  /** Route with the supporting detail. */
+  to: string;
 }
 
 export interface ContactInfo {

@@ -3,6 +3,7 @@ import type {
   Education,
   EngineeringNote,
   Experience,
+  ImpactMetric,
   LeetCodeStats,
   OpenSourceContribution,
   ProfileCard,
@@ -19,12 +20,20 @@ export const contactInfo: ContactInfo = {
   location: 'Umreth, Gujarat, India',
 };
 
-export const heroImpactMetrics = [
-  { value: '30x', label: 'AWS Lambda Speedup', sublabel: '30s → 1s API latency' },
-  { value: '100K+', label: 'Daily Transactions', sublabel: '99.9% SLA at Wickes' },
-  { value: 'CNCF & Spring', label: 'Merged OSS PRs', sublabel: 'Backstage & Cloud AWS' },
-  { value: '2,030', label: 'LeetCode Knight', sublabel: 'Top 2.26% • 960+ solved' },
+/** Intro under the home-page headline. Keep numbers out of it: the proof strip below carries them. */
+export const heroIntro =
+  'Software engineer with 2+ years building backend services and event-driven systems on AWS. Currently acting team lead at Elevation Services, building inventory and replenishment platforms for UK retailer Wickes.';
+
+/** The one place on the home page where headline numbers appear. `to` is the page with the details. */
+export const heroImpactMetrics: ImpactMetric[] = [
+  { value: '30x', label: 'AWS Lambda speedup', sublabel: '30s → 1s API latency', to: '/projects' },
+  { value: '100K+', label: 'Daily transactions', sublabel: '99.9% SLA at Wickes', to: '/experience' },
+  { value: '2', label: 'Merged OSS PRs', sublabel: 'Spring Cloud AWS · CNCF Backstage', to: '/achievements' },
+  { value: '2,030', label: 'LeetCode rating', sublabel: 'Knight · top 2.26%', to: '/achievements' },
 ];
+
+/** Projects previewed on the home page, by title. */
+export const homeProjectTitles = ['ScatterMerge', 'Voxi'];
 
 export const engineeringNotes: EngineeringNote[] = [
   {
@@ -298,9 +307,6 @@ export const experiences: Experience[] = [
     duration: 'June 2024 — Present',
     location: 'Ahmedabad, India',
     current: true,
-    highlight: 'Acting Team Lead (5-member global team)',
-    summary:
-      'Engineered Wickes RMS (100K+ daily transactions), centralized Stock Master, cut Lambda receipt latency 30x, and reduced MTTR by 30% at 99.9% SLA.',
     achievements: [
       'Performance Engineering: Optimized a production AWS Lambda receipt-processing API, achieving a 30x performance improvement by reducing response time from 30 seconds to 1 second through MySQL query batching, atomic transactions, and batched EventBridge integration.',
       'Distributed Systems: Engineered a Replenishment Management System (RMS) processing 100,000+ daily order transactions for a major UK retail client (Wickes), ensuring data consistency across distributed services.',

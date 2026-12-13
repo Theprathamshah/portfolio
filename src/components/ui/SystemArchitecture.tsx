@@ -84,10 +84,10 @@ const flows: Record<FlowId, { label: string; nodes: string[]; summary: string }>
   all: {
     label: 'Full System',
     nodes: ['client', 'api-gateway', 'lambda', 'redis', 'sqs', 'eventbridge', 'mysql', 's3', 'monitoring', 'cloudwatch'],
-    summary: 'Full Production Topology: 100K+ daily transactions, batched MySQL + EventBridge, 99.9% SLA.',
+    summary: 'Production topology for Wickes inventory: Lambda services, batched MySQL writes, and EventBridge/SQS fan-out. Pick a flow or tap a node for detail.',
   },
   'receipt-api': {
-    label: 'Receipt API (30s → 1s)',
+    label: 'Receipt API',
     nodes: ['client', 'api-gateway', 'lambda', 'mysql', 'eventbridge'],
     summary: 'Receipt API Flow: Batched MySQL queries + atomic txns + batched EventBridge cut Lambda latency 30x (30s → 1s).',
   },
@@ -178,7 +178,7 @@ export const SystemArchitecture = () => {
     {
       id: 'client',
       name: 'Client',
-      subText: '100K+ Daily Txns',
+      subText: 'Orders & Receipts',
       left: '4%',
       top: '38%',
       hoverShadowClass: 'shadow-white/5',
@@ -277,7 +277,7 @@ export const SystemArchitecture = () => {
     {
       id: 'cloudwatch',
       name: 'CloudWatch',
-      subText: '99.9% SLA',
+      subText: 'Alerting & Ops',
       left: '76%',
       top: '72%',
       hoverShadowClass: 'shadow-orange-500/10',
