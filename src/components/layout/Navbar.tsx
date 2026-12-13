@@ -3,21 +3,24 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/context/ThemeContext';
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon } from '../ui/Icons';
+import { hasPosts } from '@/data/blog';
 
 const navItems = [
   { label: 'Projects', to: '/projects' },
   { label: 'Experience', to: '/experience' },
   { label: 'Tech Stack', to: '/tech' },
   { label: 'Achievements', to: '/achievements' },
+  // The Blog link appears once at least one post is published (drafts count in dev only).
+  ...(hasPosts ? [{ label: 'Blog', to: '/blog' }] : []),
   { label: 'Contact', to: '/contact' },
 ];
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const location = useLocation();
   const currentPath = location.pathname;
 
@@ -74,11 +77,12 @@ export const Navbar = () => {
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-2">
             {navItems.map((item) => {
-              const isActive = currentPath === item.to;
+              const isActive = currentPath === item.to || currentPath.startsWith(`${item.to}/`);
               return (
                 <li key={item.label}>
                   <Link
                     to={item.to}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${isActive
                         ? 'text-retro-orange bg-retro-orange/10 dark:bg-retro-orange/20 dark:text-retro-orange'
@@ -103,13 +107,11 @@ export const Navbar = () => {
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg text-retro-gray dark:text-white/70 hover:text-retro-orange hover:bg-retro-paper dark:hover:bg-retro-gray/30 transition-all"
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              aria-label="Toggle dark mode"
             >
-              {theme === 'light' ? (
-                <MoonIcon className="w-5 h-5" />
-              ) : (
-                <SunIcon className="w-5 h-5" />
-              )}
+              {/* Both icons render and CSS picks one, so pre-rendered HTML matches either theme. */}
+              <MoonIcon className="w-5 h-5 dark:hidden" />
+              <SunIcon className="w-5 h-5 hidden dark:block" />
             </button>
 
             {/* Mobile Menu Button */}
@@ -141,11 +143,12 @@ export const Navbar = () => {
             >
               <ul className="flex flex-col py-2">
                 {navItems.map((item) => {
-                  const isActive = currentPath === item.to;
+                  const isActive = currentPath === item.to || currentPath.startsWith(`${item.to}/`);
                   return (
                     <li key={item.label}>
                       <Link
                         to={item.to}
+                        aria-current={isActive ? 'page' : undefined}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`block px-4 py-3 text-sm font-medium transition-all duration-200 ${isActive
                             ? 'text-retro-orange bg-retro-orange/10 dark:bg-retro-orange/20'

@@ -1,7 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { GitHubIcon, LinkedInIcon, LeetCodeIcon } from '../ui/Icons';
-import { socialLinks } from '@/data/portfolio';
+import { contactInfo, socialLinks } from '@/data/portfolio';
 
 const iconMap = {
   github: GitHubIcon,
@@ -74,14 +74,6 @@ export const Contact = () => {
       className="w-full max-w-6xl mx-auto"
     >
       <div className="text-center mb-12 select-none">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="inline-block px-4 py-1 rounded-full bg-retro-black/5 dark:bg-white/5 text-[10px] font-bold text-retro-orange border border-retro-black/10 dark:border-white/10 mb-4 uppercase tracking-[0.2em]"
-        >
-          Contact Me
-        </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -141,7 +133,7 @@ export const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Enter your name"
-                  className="w-full px-4 py-3 rounded-lg bg-retro-black/5 dark:bg-white/5 border border-retro-black/10 dark:border-white/10 text-retro-black dark:text-white focus:outline-none focus:border-retro-orange focus:ring-1 focus:ring-retro-orange/30 transition-all font-medium placeholder:text-retro-gray/50 dark:placeholder:text-white/20"
+                  className="w-full px-4 py-3 rounded-lg bg-retro-black/5 dark:bg-white/5 border border-retro-black/10 dark:border-white/10 text-retro-black dark:text-white focus:outline-none focus:border-retro-orange focus:ring-1 focus:ring-retro-orange/30 transition-all font-medium placeholder:text-retro-gray/65 dark:placeholder:text-white/40"
                 />
               </div>
               <div className="space-y-2">
@@ -156,7 +148,7 @@ export const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="your.email@example.com"
-                  className="w-full px-4 py-3 rounded-lg bg-retro-black/5 dark:bg-white/5 border border-retro-black/10 dark:border-white/10 text-retro-black dark:text-white focus:outline-none focus:border-retro-orange focus:ring-1 focus:ring-retro-orange/30 transition-all font-medium placeholder:text-retro-gray/50 dark:placeholder:text-white/20"
+                  className="w-full px-4 py-3 rounded-lg bg-retro-black/5 dark:bg-white/5 border border-retro-black/10 dark:border-white/10 text-retro-black dark:text-white focus:outline-none focus:border-retro-orange focus:ring-1 focus:ring-retro-orange/30 transition-all font-medium placeholder:text-retro-gray/65 dark:placeholder:text-white/40"
                 />
               </div>
             </div>
@@ -173,7 +165,7 @@ export const Contact = () => {
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder="What would you like to discuss?"
-                className="w-full px-4 py-3 rounded-lg bg-retro-black/5 dark:bg-white/5 border border-retro-black/10 dark:border-white/10 text-retro-black dark:text-white focus:outline-none focus:border-retro-orange focus:ring-1 focus:ring-retro-orange/30 transition-all font-medium placeholder:text-retro-gray/50 dark:placeholder:text-white/20"
+                className="w-full px-4 py-3 rounded-lg bg-retro-black/5 dark:bg-white/5 border border-retro-black/10 dark:border-white/10 text-retro-black dark:text-white focus:outline-none focus:border-retro-orange focus:ring-1 focus:ring-retro-orange/30 transition-all font-medium placeholder:text-retro-gray/65 dark:placeholder:text-white/40"
               />
             </div>
 
@@ -189,18 +181,18 @@ export const Contact = () => {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Tell me about your project, timeline, and any specific scaling requirements..."
-                className="w-full px-4 py-3 rounded-lg bg-retro-black/5 dark:bg-white/5 border border-retro-black/10 dark:border-white/10 text-retro-black dark:text-white focus:outline-none focus:border-retro-orange focus:ring-1 focus:ring-retro-orange/30 transition-all font-medium placeholder:text-retro-gray/50 dark:placeholder:text-white/20 resize-none"
+                className="w-full px-4 py-3 rounded-lg bg-retro-black/5 dark:bg-white/5 border border-retro-black/10 dark:border-white/10 text-retro-black dark:text-white focus:outline-none focus:border-retro-orange focus:ring-1 focus:ring-retro-orange/30 transition-all font-medium placeholder:text-retro-gray/65 dark:placeholder:text-white/40 resize-none"
               ></textarea>
             </div>
 
             {status === 'success' && (
-              <div className="p-4 rounded-lg bg-green-500/10 text-green-400 border border-green-500/20 font-medium text-sm">
+              <div className="p-4 rounded-lg bg-green-500/10 text-green-700 dark:text-green-400 border border-green-500/20 font-medium text-sm">
                 Message sent successfully! I'll get back to you soon.
               </div>
             )}
 
             {status === 'error' && (
-              <div className="p-4 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 font-medium text-sm">
+              <div className="p-4 rounded-lg bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/20 font-medium text-sm">
                 {errorMessage}
               </div>
             )}
@@ -254,7 +246,7 @@ export const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-bold uppercase tracking-wider">Name</div>
+                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-semibold">Name</div>
                   <div className="font-extrabold text-retro-black dark:text-white">Pratham Shah</div>
                 </div>
               </div>
@@ -266,9 +258,9 @@ export const Contact = () => {
                   </svg>
                 </div>
                 <div className="break-all">
-                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-bold uppercase tracking-wider">Email</div>
-                  <a href="mailto:itspratham2911@gmail.com" className="font-bold text-retro-orange hover:underline">
-                    itspratham2911@gmail.com
+                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-semibold">Email</div>
+                  <a href={`mailto:${contactInfo.email}`} className="font-bold text-retro-orange hover:underline">
+                    {contactInfo.email}
                   </a>
                 </div>
               </div>
@@ -281,14 +273,14 @@ export const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-bold uppercase tracking-wider">Location</div>
-                  <div className="font-extrabold text-retro-black dark:text-white">Umreth, Gujarat, India</div>
+                  <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-1 font-semibold">Location</div>
+                  <div className="font-extrabold text-retro-black dark:text-white">{contactInfo.location}</div>
                 </div>
               </div>
             </div>
 
             <div className="mt-8 pt-6 border-t border-retro-black/5 dark:border-white/5 select-none">
-              <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-4 font-bold uppercase tracking-wider">Follow Me</div>
+              <div className="text-xs text-retro-gray/80 dark:text-white/70 mb-4 font-semibold">Follow Me</div>
               <div className="flex flex-wrap gap-3">
                 {socialLinks.map((link) => {
                   const Icon = iconMap[link.icon as keyof typeof iconMap];
@@ -300,7 +292,7 @@ export const Contact = () => {
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.05, y: -2 }}
                       whileTap={{ scale: 0.95 }}
-                      className="p-3 rounded-xl bg-retro-black/5 dark:bg-white/5 text-retro-gray/60 dark:text-white/50 hover:bg-retro-orange/10 hover:text-retro-orange border border-retro-black/5 dark:border-white/5 hover:border-retro-orange/30 transition-all duration-200"
+                      className="p-3 rounded-xl bg-retro-black/5 dark:bg-white/5 text-retro-gray/80 dark:text-white/50 hover:bg-retro-orange/10 hover:text-retro-orange border border-retro-black/5 dark:border-white/5 hover:border-retro-orange/30 transition-all duration-200"
                       aria-label={link.name}
                     >
                       <Icon className="w-5 h-5" />

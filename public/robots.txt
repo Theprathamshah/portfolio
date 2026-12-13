@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://prathamshah.netlify.app/sitemap.xml

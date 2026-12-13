@@ -1,69 +1,38 @@
 import type {
+  ContactInfo,
   Education,
-  EngineeringNote,
   Experience,
-  LeetCodeFallback,
+  ImpactMetric,
+  LeetCodeStats,
   OpenSourceContribution,
   ProfileCard,
   Project,
+  SkillGroups,
   SocialLink,
-  TechCategory,
 } from '@/types';
 
 export const resumeUrl: string =
   import.meta.env.VITE_RESUME_URL || '/resume.pdf';
 
-export const heroImpactMetrics = [
-  { value: '30x', label: 'AWS Lambda Speedup', sublabel: '30s → 1s API latency' },
-  { value: '100K+', label: 'Daily Transactions', sublabel: '99.9% SLA at Wickes' },
-  { value: 'CNCF & Spring', label: 'Merged OSS PRs', sublabel: 'Backstage & Cloud AWS' },
-  { value: '2,030', label: 'LeetCode Knight', sublabel: 'Top 2.26% • 960+ solved' },
+export const contactInfo: ContactInfo = {
+  email: 'itspratham2911@gmail.com',
+  location: 'Umreth, Gujarat, India',
+};
+
+/** Intro under the home-page headline. Keep numbers out of it: the proof strip below carries them. */
+export const heroIntro =
+  'Software engineer with 2+ years building backend services and event-driven systems on AWS. Currently acting team lead at Elevation Services, building inventory and replenishment platforms for UK retailer Wickes.';
+
+/** The one place on the home page where headline numbers appear. `to` is the page with the details. */
+export const heroImpactMetrics: ImpactMetric[] = [
+  { value: '30x', label: 'AWS Lambda speedup', sublabel: '30s → 1s API latency', to: '/projects' },
+  { value: '100K+', label: 'Daily transactions', sublabel: '99.9% SLA at Wickes', to: '/experience' },
+  { value: '2', label: 'Merged OSS PRs', sublabel: 'Spring Cloud AWS · CNCF Backstage', to: '/achievements' },
+  { value: '2,030', label: 'LeetCode rating', sublabel: 'Knight · top 2.26%', to: '/achievements' },
 ];
 
-export const engineeringNotes: EngineeringNote[] = [
-  {
-    id: 'lambda-30x',
-    tag: 'Performance Engineering',
-    title: 'Cutting AWS Lambda Latency from 30s to 1s',
-    metric: '30x Speedup',
-    summary:
-      'Eliminated sequential database and event-bus round trips in a production receipt-processing API without sacrificing transactional integrity.',
-    bullets: [
-      'Replaced row-by-row MySQL writes with batched queries inside atomic transactions.',
-      'Switched individual event emissions to batched EventBridge PutEvents calls.',
-      'Preserved all-or-nothing consistency under peak retail traffic.',
-    ],
-  },
-  {
-    id: 'scattermerge-loom',
-    tag: 'Concurrency & Resilience',
-    title: 'ScatterMerge: Non-Blocking Aggregation with Virtual Threads',
-    metric: 'Project Loom',
-    summary:
-      'Built an API aggregator and webhook dispatcher that handles slow upstream partner APIs without exhausting servlet threads.',
-    bullets: [
-      'Parallelized downstream HTTP calls via Scatter-Gather using Java Virtual Threads and CompletableFuture.',
-      'Enforced strict timeout budgets with automatic fallback responses.',
-      'Secured async webhook delivery with exponential backoff retries and HMAC-SHA256 signatures.',
-    ],
-    link: 'https://github.com/Theprathamshah/ScatterMerge',
-    linkLabel: 'Inspect Source',
-  },
-  {
-    id: 'oss-cncf-spring',
-    tag: 'Open Source Internals',
-    title: 'Virtual Threads in Spring Cloud AWS & Rendering Fix in CNCF Backstage',
-    metric: '2 Merged PRs',
-    summary:
-      'Upstreamed production fixes into widely used Java cloud and CNCF developer-portal ecosystems.',
-    bullets: [
-      'Spring Cloud AWS (#1695): Wired Java 21+ Virtual Threads support into SQS listener container auto-configuration.',
-      'CNCF Backstage (#35399): Eliminated infinite re-renders in Catalog EntitySwitch using async predicate caching + regression tests.',
-    ],
-    link: 'https://github.com/awspring/spring-cloud-aws/pull/1695',
-    linkLabel: 'View PR #1695',
-  },
-];
+/** Projects previewed on the home page, by title. */
+export const homeProjectTitles = ['ScatterMerge', 'Voxi'];
 
 export const featuredProjects: Project[] = [
   {
@@ -75,8 +44,11 @@ export const featuredProjects: Project[] = [
     tech: ['Java', 'Spring Boot', 'Project Loom', 'Virtual Threads', 'CompletableFuture', 'WireMock', 'Docker'],
     impact: 'Non-blocking Scatter-Gather concurrency with exponential backoff & HMAC-SHA256 signed webhooks.',
     github: 'https://github.com/Theprathamshah/ScatterMerge',
-    image: '/projects/scattermerge.webp',
-    featured: true,
+    kind: 'personal',
+    blueprint: {
+      subtitle: 'Scatter-Gather API aggregator',
+      flow: ['Client request', 'Fan-out on virtual threads', 'Partner APIs (timeout budgets)', 'Merged response + fallbacks'],
+    },
     caseStudy: {
       problem:
         'Aggregating multiple third-party partner APIs sequentially caused tail-latency spikes and platform thread starvation under concurrent traffic.',
@@ -102,7 +74,7 @@ export const featuredProjects: Project[] = [
     link: 'https://voxi-amber.vercel.app/',
     github: 'https://github.com/Theprathamshah/voxi',
     image: '/projects/voxi.webp',
-    featured: true,
+    kind: 'personal',
     caseStudy: {
       problem:
         'Server-side FFmpeg and neural noise suppression pipelines require expensive GPU/CPU workers and large media uploads before processing even starts.',
@@ -124,12 +96,12 @@ export const featuredProjects: Project[] = [
       'Engineered a Replenishment Management System (RMS) and centralized Stock Master architecture for a major UK retail client (Wickes), synchronizing inventory state across downstream services at 99.9% SLA and cutting Lambda receipt-processing latency 30x.',
     tech: ['Java', 'Spring Boot', 'AWS Lambda', 'EventBridge', 'SQS', 'MySQL', 'Microservices'],
     impact: '100K+ daily order transactions • 30x Lambda speedup (30s → 1s) • 99.9% SLA.',
+    kind: 'production',
     blueprint: {
-      metric: '100K+ Txns / Day',
-      subtitle: 'Wickes Production RMS & Stock Master',
-      flow: ['Order Events', 'RMS Engine', 'Stock Master', 'EventBridge Sync'],
+      metric: '100K+ txns / day',
+      subtitle: 'Wickes RMS & Stock Master',
+      flow: ['Order events', 'RMS engine', 'Stock Master', 'EventBridge sync'],
     },
-    featured: true,
     caseStudy: {
       problem:
         'Fragmented inventory updates across retail services risked stock drift, while receipt processing took 30s per Lambda invocation due to unbatched DB and event calls.',
@@ -152,8 +124,12 @@ export const featuredProjects: Project[] = [
       'Developed serverless, event-driven backend workflows on AWS (Lambda, Step Functions, EventBridge) alongside a graph-based dependency visualization tool for a major UK retailer (Wickes). Improved metadata monitoring, observability, and downstream synchronization across 50,000+ daily product updates.',
     tech: ['Java', 'Spring Boot', 'AWS Lambda', 'Step Functions', 'EventBridge', 'MySQL'],
     impact: 'Monitored and synchronized 50,000+ daily product updates with graph-based observability.',
-    image: '/projects/etl.webp',
-    featured: true,
+    kind: 'production',
+    blueprint: {
+      metric: '50K+ updates / day',
+      subtitle: 'Wickes product metadata pipeline',
+      flow: ['Product updates', 'EventBridge', 'Step Functions + Lambda', 'Dependency graph'],
+    },
     caseStudy: {
       problem:
         'With 50,000+ daily product metadata updates flowing through decoupled event-driven backends, tracing upstream/downstream failures across services was slow.',
@@ -175,7 +151,12 @@ export const featuredProjects: Project[] = [
       'Engineered a resilient migration strategy to move 25 million stock records from legacy systems to a centralized Stock Master microservices architecture, ensuring transactional integrity, zero downtime, and 99.9% reliability.',
     tech: ['Java', 'AWS Step Functions', 'S3', 'SQS', 'Microservices'],
     impact: 'Zero-downtime migration of 25M records with event-driven consistency.',
-    image: '/projects/migration.webp',
+    kind: 'production',
+    blueprint: {
+      metric: '25M records',
+      subtitle: 'Legacy → Stock Master, zero downtime',
+      flow: ['Legacy extract', 'S3 staging', 'Step Functions', 'SQS + DLQ', 'Idempotent upserts'],
+    },
     caseStudy: {
       problem:
         'Legacy stock data needed to move to modern microservices without halting live store operations or losing inventory accuracy.',
@@ -200,7 +181,7 @@ export const featuredProjects: Project[] = [
     link: 'https://freechess-kappa.vercel.app/',
     github: 'https://github.com/Theprathamshah/Freechess',
     image: '/projects/freechess.webp',
-    featured: true,
+    kind: 'personal',
     caseStudy: {
       problem:
         'Standard chess analysis boards show raw centipawn numbers without translating tactical ideas into spoken, beginner-friendly explanations.',
@@ -216,73 +197,40 @@ export const featuredProjects: Project[] = [
   },
 ];
 
-export const techStack: TechCategory[] = [
-  {
-    title: 'Systems & Core',
-    description: 'Concurrency, clean architecture, and reliable distributed fundamentals.',
-    icon: 'circuit-board',
-    bottomLabel: 'Focus: Low-latency design, high-throughput impact.',
-    items: [
-      { name: 'Java' },
-      { name: 'TypeScript' },
-      { name: 'JavaScript' },
-      { name: 'SQL' },
-      { name: 'Python' },
-      { name: 'C++' },
-      { name: 'Linux' },
-      { name: 'Docker' },
-      { name: 'Microservices' },
-      { name: 'Event-Driven Design' },
-      { name: 'System Design' },
-    ],
-  },
-  {
-    title: 'Backend, Cloud & Data',
-    description: 'Production APIs, event buses, and cloud-native infrastructure at scale.',
-    icon: 'server',
-    bottomLabel: 'Built For Scale: 100K+ daily transactions. 99.9% SLA.',
-    items: [
-      { name: 'Spring Boot' },
-      { name: 'Spring Cloud AWS' },
-      { name: 'Quarkus' },
-      { name: 'Node.js' },
-      { name: 'Express' },
-      { name: 'REST APIs' },
-      { name: 'PostgreSQL' },
-      { name: 'MySQL' },
-      { name: 'MongoDB' },
-      { name: 'DynamoDB' },
-      { name: 'Redis' },
-      { name: 'AWS Lambda' },
-      { name: 'S3' },
-      { name: 'SQS' },
-      { name: 'SNS' },
-      { name: 'EventBridge' },
-      { name: 'Step Functions' },
-      { name: 'API Gateway' },
-      { name: 'IAM' },
-      { name: 'Terraform' },
-      { name: 'GitHub Actions' },
-      { name: 'CI/CD' },
-      { name: 'Backstage' },
-    ],
-  },
-  {
-    title: 'Frontend & Runtime',
-    description: 'Modern interfaces and browser-native compute with WebAssembly.',
-    icon: 'palette',
-    bottomLabel: 'Clean • Fast • Client-Heavy: Zero-drama performance.',
-    items: [
-      { name: 'React' },
-      { name: 'Next.js' },
-      { name: 'WebAssembly' },
-      { name: 'Tailwind CSS' },
-      { name: 'Framer Motion' },
-      { name: 'HTML5' },
-      { name: 'CSS3' },
-    ],
-  },
-];
+/**
+ * Skills, each with where it was used. Evidence beats a long list of logos.
+ * `production`: used in the day job. `projects`: used in personal projects or open source.
+ * Edit freely; keep each list short enough that you'd be happy to be interviewed on every item.
+ */
+export const skills: SkillGroups = {
+  production: [
+    { name: 'Java', usedIn: 'Wickes RMS and Stock Master; video pipeline at Gateway' },
+    { name: 'Spring Boot', usedIn: 'Wickes inventory services; ScatterMerge' },
+    { name: 'AWS Lambda', usedIn: 'Receipt-processing API (30s → 1s); serverless ETL' },
+    { name: 'Amazon EventBridge', usedIn: 'Batched event publishing; ETL orchestration' },
+    { name: 'Amazon SQS', usedIn: '25M-record stock migration with DLQ retries' },
+    { name: 'AWS Step Functions', usedIn: 'Stock migration and ETL workflows' },
+    { name: 'Amazon S3', usedIn: 'Staged extraction for the stock migration' },
+    { name: 'MySQL', usedIn: 'Batched writes inside atomic transactions' },
+    { name: 'Node.js', usedIn: 'Services at Elevation; MERN apps at TatvaSoft' },
+    { name: 'Backstage', usedIn: 'Developer portal at Elevation; merged CNCF fix' },
+  ],
+  projects: [
+    { name: 'Spring Cloud AWS', usedIn: 'Merged PR #1695: virtual threads for SQS listeners' },
+    { name: 'TypeScript', usedIn: 'Voxi, FreeChess, this site' },
+    { name: 'React and Next.js', usedIn: 'Voxi, FreeChess, this site' },
+    { name: 'WebAssembly', usedIn: 'Voxi: FFmpeg and RNNoise in the browser' },
+    { name: 'Docker', usedIn: 'ScatterMerge integration tests with WireMock' },
+    { name: 'PostgreSQL', usedIn: 'Voxi (via Supabase)' },
+  ],
+  practices: [
+    'Event-driven architecture',
+    'Batching with transactional guarantees',
+    'Zero-downtime data migrations',
+    'Concurrency with Java virtual threads',
+    'Incident response and on-call (P1/P2)',
+  ],
+};
 
 export const experiences: Experience[] = [
   {
@@ -374,7 +322,7 @@ export const openSourceContributions: OpenSourceContribution[] = [
   },
 ];
 
-export const leetcodeFallback: LeetCodeFallback = {
+export const leetcodeStats: LeetCodeStats = {
   tier: 'Knight',
   rating: 2030,
   topPercentage: 'Top 2.26%',
@@ -401,7 +349,7 @@ export const profiles: ProfileCard[] = [
     platform: 'Chess.com',
     username: 'IndicHorseman',
     link: 'https://www.chess.com/member/IndicHorseman',
-    description: 'Chess ♟️ — Analytical thinking outside code',
+    description: 'Strategy outside of code. I play mostly blitz and rapid.',
   },
 ];
 

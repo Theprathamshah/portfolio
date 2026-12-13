@@ -5,11 +5,11 @@
 [build.environment]
   NODE_VERSION = "20"
   SECRETS_SCAN_OMIT_KEYS = "VITE_WEB3FORMS_ACCESS_KEY"
+  # Umami analytics (scripts/prerender.mjs). Public by design: it appears in every page's HTML.
+  UMAMI_WEBSITE_ID = "f20424fd-28f1-4ff6-a3dc-375f86d55255"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No SPA catch-all redirect: every route is pre-rendered to its own index.html,
+# and Netlify serves dist/404.html with a real 404 status for anything else.
 
 [[headers]]
   for = "/*"
@@ -23,3 +23,10 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Served as application/xml (not application/rss+xml) so browsers apply public/rss.css when someone
+# opens the feed directly. Feed readers accept either type.
+[[headers]]
+  for = "/rss.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"

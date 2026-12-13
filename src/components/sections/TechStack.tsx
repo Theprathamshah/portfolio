@@ -1,353 +1,51 @@
-import { useState, useRef, useEffect, MouseEvent } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { techStack } from '@/data/portfolio';
-import { TechCategory } from '@/types';
-import { TechBadge } from '../ui/TechBadge';
-import { CircuitBoardIcon, PaletteIcon, ServerIcon } from '../ui/Icons';
+import { skills } from '@/data/portfolio';
+import type { Skill } from '@/types';
 
-interface CountUpProps {
-  value: number;
-  duration?: number;
-}
-
-const CountUp = ({ value, duration = 1.5 }: CountUpProps) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!isInView) return;
-    const end = value;
-    if (end === 0) return;
-
-    const totalMilliseconds = duration * 1000;
-    const startTime = performance.now();
-
-    const updateCount = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      if (elapsed > totalMilliseconds) {
-        setCount(end);
-        return;
-      }
-
-      const progress = elapsed / totalMilliseconds;
-      setCount(Math.floor(progress * end));
-      requestAnimationFrame(updateCount);
-    };
-
-    requestAnimationFrame(updateCount);
-  }, [value, duration, isInView]);
-
-  return <span ref={ref}>{count}</span>;
-};
-
-const categoryIconMap: Record<TechCategory['icon'], React.ReactNode> = {
-  'circuit-board': <CircuitBoardIcon className="w-5 h-5" />,
-  server: <ServerIcon className="w-5 h-5" />,
-  palette: <PaletteIcon className="w-5 h-5" />,
-};
-
-const bottomIconMap: Record<TechCategory['icon'], React.ReactNode> = {
-  'circuit-board': (
-    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-    </svg>
-  ),
-  server: (
-    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.58 4 8 4s8-1.79 8-4" />
-    </svg>
-  ),
-  palette: (
-    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18" />
-    </svg>
-  ),
-};
-
-interface SaaSTechCardProps {
-  category: TechCategory;
-}
-
-const SaaSTechCard = ({ category }: SaaSTechCardProps) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setCoords({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.02,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.9, y: 5 },
-    show: { opacity: 1, scale: 1, y: 0 },
-  };
-
-  const colonIdx = category.bottomLabel.indexOf(':');
-  const labelPrefix = colonIdx > -1 ? category.bottomLabel.slice(0, colonIdx + 1) : category.bottomLabel;
-  const labelSuffix = colonIdx > -1 ? category.bottomLabel.slice(colonIdx + 1) : '';
-
-  return (
-    <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      whileHover={{ y: -6, scale: 1.005 }}
-      transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="relative flex flex-col justify-between bg-retro-black/[0.02] dark:bg-white/[0.02] border border-retro-black/[0.07] dark:border-white/[0.07] backdrop-blur-[20px] rounded-[24px] p-6 md:p-8 shadow-xl overflow-hidden hover:border-retro-orange/30 transition-colors duration-300 select-none group w-full min-h-[460px]"
-    >
-      {isHovered && (
-        <div
-          className="absolute inset-0 pointer-events-none transition-opacity duration-300 z-0"
-          style={{
-            background: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, rgba(255, 107, 53, 0.05), transparent 80%)`,
-          }}
-        />
-      )}
-
-      <div className="relative z-10">
-        <div className="flex items-center gap-4 mb-5">
-          <motion.div
-            animate={{ scale: [1, 1.03, 1] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            className="p-3 rounded-2xl bg-retro-black/[0.04] dark:bg-white/[0.04] text-retro-gray dark:text-white/80 border border-retro-black/[0.06] dark:border-white/[0.06] group-hover:bg-retro-orange/10 group-hover:text-retro-orange transition-colors"
-          >
-            {categoryIconMap[category.icon]}
-          </motion.div>
-          <div>
-            <h2 className="text-lg font-extrabold text-retro-black dark:text-white tracking-tight">
-              {category.title}
-            </h2>
-          </div>
+const SkillList = ({ title, intro, items }: { title: string; intro: string; items: Skill[] }) => (
+  <section aria-labelledby={`skills-${title}`} className="glass-card p-6 md:p-8 border border-retro-black/10 dark:border-white/10">
+    <h2 id={`skills-${title}`} className="text-xl font-extrabold text-retro-black dark:text-white mb-1">
+      {title}
+    </h2>
+    <p className="text-sm text-retro-gray dark:text-white/70 mb-5">{intro}</p>
+    <dl className="divide-y divide-retro-black/10 dark:divide-white/10">
+      {items.map((skill) => (
+        <div key={skill.name} className="py-3 grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-0.5">
+          <dt className="font-bold text-retro-black dark:text-white">{skill.name}</dt>
+          <dd className="text-sm text-retro-gray dark:text-white/70 leading-relaxed">{skill.usedIn}</dd>
         </div>
+      ))}
+    </dl>
+  </section>
+);
 
-        <p className="text-xs text-retro-gray dark:text-white/55 leading-relaxed font-semibold mb-6">
-          {category.description}
-        </p>
+export const TechStack = () => (
+  <div className="w-full max-w-4xl mx-auto py-6">
+    <header className="mb-10">
+      <h1 className="text-4xl md:text-5xl font-extrabold text-retro-black dark:text-white tracking-tight mb-4">
+        Tech stack
+      </h1>
+      <p className="text-lg text-retro-gray dark:text-white/70 leading-relaxed max-w-2xl">
+        What I've used, and where. Production means it ran in the day job; projects means personal work or open source.
+      </p>
+    </header>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="flex flex-wrap gap-2 mb-6"
-        >
-          {category.items.map((item) => (
-            <motion.div key={item.name} variants={itemVariants}>
-              <TechBadge name={item.name} />
-            </motion.div>
+    <div className="flex flex-col gap-6">
+      <SkillList title="Production" intro="Used in production at Elevation Services and earlier roles." items={skills.production} />
+      <SkillList title="Projects and open source" intro="Used in personal projects and upstream contributions." items={skills.projects} />
+
+      <section aria-labelledby="practices" className="px-1">
+        <h2 id="practices" className="text-xl font-extrabold text-retro-black dark:text-white mb-3">
+          Practices
+        </h2>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-retro-gray dark:text-white/70">
+          {skills.practices.map((p) => (
+            <li key={p} className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-retro-orange shrink-0" aria-hidden="true" />
+              {p}
+            </li>
           ))}
-        </motion.div>
-      </div>
-
-      <div className="relative z-10 pt-4 border-t border-retro-black/[0.06] dark:border-white/[0.05] mt-auto flex items-center gap-2 text-[10px] md:text-xs">
-        <div className="text-retro-orange shrink-0">
-          {bottomIconMap[category.icon]}
-        </div>
-        <div className="font-extrabold text-retro-gray/80 dark:text-white/80 leading-tight">
-          {labelPrefix}
-          {labelSuffix && (
-            <span className="font-medium text-retro-gray/60 dark:text-white/50 ml-1">
-              {labelSuffix}
-            </span>
-          )}
-        </div>
-      </div>
-    </motion.div>
-  );
-};
-
-export const TechStack = () => {
-  const totalTools = techStack.reduce((sum, cat) => sum + cat.items.length, 0);
-
-  const stats = [
-    {
-      value: 6,
-      suffix: '',
-      label: 'Core Languages',
-      icon: (
-        <svg className="w-5 h-5 text-cyan-500 dark:text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
-      ),
-    },
-    {
-      value: totalTools,
-      suffix: '+',
-      label: 'Technologies & Tools',
-      icon: (
-        <svg className="w-5 h-5 text-blue-500 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      ),
-    },
-    {
-      value: 30,
-      suffix: 'x',
-      label: 'Lambda API Speedup',
-      icon: (
-        <svg className="w-5 h-5 text-orange-500 dark:text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-    },
-    {
-      value: 100,
-      suffix: 'K+',
-      label: 'Daily Transactions',
-      icon: (
-        <svg className="w-5 h-5 text-emerald-500 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      ),
-    },
-    {
-      value: 2,
-      suffix: '+',
-      label: 'Years of Experience',
-      icon: (
-        <svg className="w-5 h-5 text-purple-500 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-    },
-  ];
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.8 }}
-      className="w-full relative py-6"
-    >
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-12 relative select-none">
-        <div className="max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-retro-orange mb-3 uppercase tracking-[0.25em]"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-retro-orange" />
-            What I Work With
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-3xl md:text-5xl font-extrabold text-retro-black dark:text-white mb-4 leading-tight tracking-tight"
-          >
-            Skills & Technical <span className="text-retro-orange text-glow">Arsenal</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-sm md:text-base text-retro-gray dark:text-white/55 font-medium leading-relaxed max-w-xl"
-          >
-            Technologies, frameworks, and cloud infrastructure I use to build distributed systems at scale.
-          </motion.p>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 25 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="glass-card p-5 w-full sm:max-w-[280px] self-start lg:self-center border border-retro-black/10 dark:border-white/[0.08] relative overflow-hidden group hover:border-retro-orange/30 transition-colors duration-300"
-        >
-          <div className="absolute top-0 right-0 w-24 h-24 bg-retro-orange/[0.02] rounded-full blur-xl pointer-events-none" />
-          <div className="flex items-center gap-3.5 relative z-10">
-            <motion.div
-              animate={{ y: [0, -3, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-              className="p-3 rounded-xl bg-retro-orange/10 text-retro-orange border border-retro-orange/20 flex-shrink-0"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4.5 16.5c-1.5 1.25-2.5 3.5-2.5 3.5s2.25-1 3.5-2.5" />
-                <path d="M12 2C6.5 2 2 6.5 2 12c0 2.5 1 4.9 2.5 6.5L8 14l3 3 6.5 6.5c1.6 1.5 4 2.5 6.5 2.5 0-2.5-1-4.9-2.5-6.5L14 16" />
-                <path d="M9 15l-3 3" />
-                <path d="M15 9l3-3" />
-              </svg>
-            </motion.div>
-            <div>
-              <h3 className="text-[11px] font-extrabold text-retro-black dark:text-white/95 tracking-wide uppercase mb-0.5">
-                Always learning. Always building.
-              </h3>
-              <div className="flex items-center gap-1 text-[9px] font-bold text-retro-gray/60 dark:text-white/45 uppercase tracking-wider">
-                <span>Exploring</span>
-                <span className="text-retro-orange">•</span>
-                <span>Building</span>
-                <span className="text-retro-orange">•</span>
-                <span>Scaling</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12 w-full">
-        {techStack.map((cat) => (
-          <SaaSTechCard key={cat.title} category={cat} />
-        ))}
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.6 }}
-        className="w-full glass-card py-6 px-8 grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-4 border border-retro-black/10 dark:border-white/[0.06] select-none shadow-2xl items-center relative overflow-hidden"
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-retro-orange/[0.01] via-transparent to-retro-purple/[0.01] pointer-events-none" />
-        {stats.map((stat, i) => (
-          <div
-            key={stat.label}
-            className="flex items-center gap-4 px-2 md:justify-center relative"
-          >
-            {i > 0 && (
-              <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-8 bg-retro-black/10 dark:bg-white/[0.06]" />
-            )}
-            <motion.div
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }}
-              className="p-2.5 rounded-xl bg-retro-black/[0.04] dark:bg-white/[0.04] border border-retro-black/[0.06] dark:border-white/[0.05] flex items-center justify-center shrink-0"
-            >
-              {stat.icon}
-            </motion.div>
-            <div className="flex flex-col text-left">
-              <div className="text-2xl font-extrabold text-retro-black dark:text-white leading-none mb-1 tracking-tight">
-                <CountUp value={stat.value} />{stat.suffix}
-              </div>
-              <div className="text-[9px] font-extrabold text-retro-gray/60 dark:text-white/40 uppercase tracking-widest leading-tight max-w-[120px]">
-                {stat.label}
-              </div>
-            </div>
-          </div>
-        ))}
-      </motion.div>
-    </motion.div>
-  );
-};
+        </ul>
+      </section>
+    </div>
+  </div>
+);

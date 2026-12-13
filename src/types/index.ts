@@ -1,13 +1,13 @@
-export interface TechItem {
+export interface Skill {
   name: string;
+  /** Where it was used: concrete evidence, not a proficiency rating. */
+  usedIn: string;
 }
 
-export interface TechCategory {
-  title: string;
-  description: string;
-  icon: 'circuit-board' | 'server' | 'palette';
-  bottomLabel: string;
-  items: TechItem[];
+export interface SkillGroups {
+  production: Skill[];
+  projects: Skill[];
+  practices: string[];
 }
 
 export interface Experience {
@@ -35,18 +35,7 @@ export interface OpenSourceContribution {
   description: string;
 }
 
-export interface EngineeringNote {
-  id: string;
-  tag: string;
-  title: string;
-  metric: string;
-  summary: string;
-  bullets: string[];
-  link?: string;
-  linkLabel?: string;
-}
-
-export interface LeetCodeFallback {
+export interface LeetCodeStats {
   tier: string;
   rating: number;
   topPercentage: string;
@@ -65,6 +54,35 @@ export interface ProfileCard {
     label: string;
     value: string;
   }[];
+}
+
+export interface ImpactMetric {
+  value: string;
+  label: string;
+  sublabel: string;
+  /** Route with the supporting detail. */
+  to: string;
+}
+
+export interface PostMeta {
+  /** From the file name: content/blog/<slug>.md */
+  slug: string;
+  title: string;
+  description: string;
+  /** YYYY-MM-DD */
+  date: string;
+  updated?: string;
+  tags: string[];
+  /** Drafts appear in `npm run dev` only. */
+  draft: boolean;
+  /** Title of a project in portfolio.ts; the post is linked from that project's case study. */
+  project?: string;
+  readingMinutes: number;
+}
+
+export interface ContactInfo {
+  email: string;
+  location: string;
 }
 
 export interface SocialLink {
@@ -89,11 +107,12 @@ export interface Project {
   link?: string;
   github?: string;
   image?: string;
+  /** production: day-job work (no public code). personal: own projects with code or a live app. */
+  kind: 'production' | 'personal';
   blueprint?: {
-    metric: string;
+    metric?: string;
     subtitle: string;
     flow: string[];
   };
   caseStudy?: ProjectCaseStudy;
-  featured?: boolean;
 }
