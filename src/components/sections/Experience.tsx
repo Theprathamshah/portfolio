@@ -77,7 +77,7 @@ export const Experience = () => {
                   {exp.role}
                 </p>
               </div>
-              <div className="flex flex-col gap-1 text-sm text-retro-gray/70 dark:text-white/50 font-medium">
+              <div className="flex flex-col gap-1 text-sm text-retro-gray/80 dark:text-white/50 font-medium">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-retro-orange/80"></span>
                   <span>{exp.type}{exp.location ? ` • ${exp.location}` : ''}</span>

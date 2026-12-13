@@ -161,7 +161,7 @@ const Node = ({
       <div className="text-[9px] md:text-[10px] font-extrabold text-retro-black dark:text-white leading-tight">
         {name}
       </div>
-      <div className="text-[7px] md:text-[8px] text-retro-gray/60 dark:text-white/40 leading-none mt-0.5 font-medium truncate w-full">
+      <div className="text-[7px] md:text-[8px] text-retro-gray/80 dark:text-white/60 leading-none mt-0.5 font-medium truncate w-full">
         {subText}
       </div>
     </div>

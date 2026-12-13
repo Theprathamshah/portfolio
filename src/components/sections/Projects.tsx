@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { featuredProjects } from '@/data/portfolio';
 import { Project } from '@/types';
@@ -6,9 +6,12 @@ import { ProjectCard } from '../ui/ProjectCard';
 import { TechBadge } from '../ui/TechBadge';
 import { CloseIcon, ExternalLinkIcon, GitHubIcon } from '../ui/Icons';
 import { EngineeringNotes } from './EngineeringNotes';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 export const Projects = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, selectedProject !== null);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -81,11 +84,13 @@ export const Projects = () => {
             aria-labelledby="project-modal-title"
           >
             <motion.div
+              ref={dialogRef}
+              tabIndex={-1}
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl bg-retro-paper dark:bg-retro-dark border border-retro-black/10 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+              className="w-full max-w-2xl outline-none bg-retro-paper dark:bg-retro-dark border border-retro-black/10 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
             >
               {selectedProject.image && (
                 <div className="relative h-52 w-full bg-retro-black/5 dark:bg-white/5 border-b border-retro-black/10 dark:border-white/10 shrink-0">

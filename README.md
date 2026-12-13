@@ -1,17 +1,14 @@
-# Funky Portfolio 🚀
+# Pratham Shah — Portfolio
 
-A modern, funky personal portfolio website built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
+Personal portfolio for a backend & distributed systems engineer, built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion. Live at https://prathamshah.netlify.app/.
 
 ## Features
 
-- 🎨 Dark mode by default with neon gradient accents
-- ✨ Smooth animations powered by Framer Motion
-- 📱 Mobile-first responsive design
-- 🔮 Glassmorphism UI components
-- ⚡ Lightning-fast with Vite
-- 🎯 Fully typed with TypeScript
-- 🌐 SEO-friendly meta tags
-- ♿ Accessible HTML structure
+- Light and dark themes that follow the system setting, with a toggle that is remembered
+- Animations that respect the OS "reduce motion" setting
+- Mobile-first responsive layout
+- Route-based code splitting (one lazy chunk per page)
+- All content lives in `src/data/portfolio.ts`, so most updates need no component changes
 
 ## Tech Stack
 
@@ -126,39 +123,29 @@ Update meta tags in `index.html`:
 
 ```
 portfolio/
-├── public/
-│   └── favicon.svg
+├── public/                  # favicon, og-image, resume.pdf, project images, robots/sitemap
 ├── src/
 │   ├── components/
-│   │   ├── layout/
-│   │   │   └── Navbar.tsx
-│   │   ├── sections/
-│   │   │   ├── Hero.tsx
-│   │   │   ├── TechStack.tsx
-│   │   │   ├── Experience.tsx
-│   │   │   ├── Profiles.tsx
-│   │   │   └── Footer.tsx
-│   │   └── ui/
-│   │       ├── AnimatedBackground.tsx
-│   │       ├── GlassCard.tsx
-│   │       ├── Icons.tsx
-│   │       └── SectionTitle.tsx
-│   ├── data/
-│   │   └── portfolio.ts
-│   ├── types/
-│   │   └── index.ts
-│   ├── App.tsx
-│   ├── index.css
-│   ├── main.tsx
-│   └── vite-env.d.ts
-├── index.html
-├── netlify.toml
-├── package.json
-├── postcss.config.js
-├── tailwind.config.js
-├── tsconfig.json
-└── vite.config.ts
+│   │   ├── layout/          # Layout (page shell, transitions), Navbar
+│   │   ├── sections/        # One component per page: Hero, Projects, Experience,
+│   │   │                    # TechStack, Profiles (achievements), Contact, Footer
+│   │   └── ui/              # ProjectCard, TechBadge, SystemArchitecture, Icons, ...
+│   ├── context/             # ThemeContext
+│   ├── data/portfolio.ts    # All site content
+│   ├── hooks/               # useGitHubData, useFocusTrap
+│   ├── types/index.ts
+│   ├── App.tsx              # Routes
+│   └── main.tsx
+├── index.html               # Meta tags + pre-paint theme script
+└── netlify.toml             # SPA redirect, headers, cache rules
 ```
+
+## Environment variables
+
+| Name | Purpose |
+| --- | --- |
+| `VITE_WEB3FORMS_ACCESS_KEY` | Web3Forms key for the contact form (public by design) |
+| `VITE_RESUME_URL` | Optional; overrides `/resume.pdf` |
 
 ## License
 

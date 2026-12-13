@@ -166,7 +166,7 @@ const SaaSTechCard = ({ category }: SaaSTechCardProps) => {
         <div className="font-extrabold text-retro-gray/80 dark:text-white/80 leading-tight">
           {labelPrefix}
           {labelSuffix && (
-            <span className="font-medium text-retro-gray/60 dark:text-white/50 ml-1">
+            <span className="font-medium text-retro-gray/80 dark:text-white/50 ml-1">
               {labelSuffix}
             </span>
           )}
@@ -296,7 +296,7 @@ export const TechStack = () => {
               <h3 className="text-[11px] font-extrabold text-retro-black dark:text-white/95 tracking-wide uppercase mb-0.5">
                 Always learning. Always building.
               </h3>
-              <div className="flex items-center gap-1 text-[9px] font-bold text-retro-gray/60 dark:text-white/45 uppercase tracking-wider">
+              <div className="flex items-center gap-1 text-[9px] font-bold text-retro-gray/80 dark:text-white/60 uppercase tracking-wider">
                 <span>Exploring</span>
                 <span className="text-retro-orange">•</span>
                 <span>Building</span>
@@ -341,7 +341,7 @@ export const TechStack = () => {
               <div className="text-2xl font-extrabold text-retro-black dark:text-white leading-none mb-1 tracking-tight">
                 <CountUp value={stat.value} />{stat.suffix}
               </div>
-              <div className="text-[9px] font-extrabold text-retro-gray/60 dark:text-white/40 uppercase tracking-widest leading-tight max-w-[120px]">
+              <div className="text-[9px] font-extrabold text-retro-gray/80 dark:text-white/60 uppercase tracking-widest leading-tight max-w-[120px]">
                 {stat.label}
               </div>
             </div>

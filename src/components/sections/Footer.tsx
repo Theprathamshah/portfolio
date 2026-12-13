@@ -1,5 +1,5 @@
 import { GitHubIcon, LinkedInIcon, LeetCodeIcon } from '../ui/Icons';
-import { socialLinks } from '@/data/portfolio';
+import { contactInfo, socialLinks } from '@/data/portfolio';
 
 const iconMap = {
   github: GitHubIcon,
@@ -20,7 +20,7 @@ export const Footer = () => {
 
           <div className="flex items-center gap-4">
             <a
-              href="mailto:itspratham2911@gmail.com"
+              href={`mailto:${contactInfo.email}`}
               className="text-retro-gray dark:text-retro-paper/60 hover:text-retro-orange transition-colors"
               aria-label="Email"
             >

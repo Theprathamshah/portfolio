@@ -1,21 +1,10 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { GitHubIcon, LeetCodeIcon, ExternalLinkIcon } from '../ui/Icons';
-import { leetcodeFallback, openSourceContributions, profiles } from '@/data/portfolio';
+import { leetcodeStats, openSourceContributions, profiles } from '@/data/portfolio';
 import { useGitHubData } from '@/hooks/useGitHubData';
 import { useTheme } from '@/context/ThemeContext';
 import type { ProfileCard } from '@/types';
-
-interface LeetCodeApiResponse {
-  totalSolved?: number;
-  easySolved?: number;
-  mediumSolved?: number;
-  hardSolved?: number;
-  ranking?: number;
-  matchedUserStats?: {
-    acSubmissionNum?: Array<{ difficulty: string; count: number }>;
-  };
-}
 
 interface ChessApiResponse {
   chess_blitz?: { last?: { rating?: number }; best?: { rating?: number } };
@@ -135,65 +124,7 @@ const GitHubCard = ({ profile }: { profile: ProfileCard }) => {
 };
 
 const LeetCodeCard = ({ profile }: { profile: ProfileCard }) => {
-  const [data, setData] = useState<LeetCodeApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const primary = `https://alfa-leetcode-api.onrender.com/${profile.username}/profile`;
-    const fallback = `https://leetcode-stats-api.herokuapp.com/${profile.username}`;
-    setLoading(true);
-
-    const fetchData = async () => {
-      try {
-        const res = await fetch(primary, { signal: controller.signal });
-        if (!res.ok) throw new Error('primary_failed');
-        const json: LeetCodeApiResponse = await res.json();
-        setData(json);
-        setLoading(false);
-        return;
-      } catch (err: unknown) {
-        if (err instanceof Error && err.name === 'AbortError') return;
-        try {
-          const res2 = await fetch(fallback, { signal: controller.signal });
-          if (!res2.ok) throw new Error('fallback_failed');
-          const json2: LeetCodeApiResponse = await res2.json();
-          setData(json2);
-          setLoading(false);
-        } catch (err2: unknown) {
-          if (err2 instanceof Error && err2.name === 'AbortError') return;
-          setLoading(false);
-        }
-      }
-    };
-
-    fetchData();
-
-    return () => controller.abort();
-  }, [profile.username]);
-
-  const liveSolved = data?.totalSolved ?? null;
-  const displayedSolved =
-    liveSolved && liveSolved >= leetcodeFallback.solved
-      ? liveSolved
-      : leetcodeFallback.solved;
-
-  const liveEasy =
-    data?.easySolved ??
-    data?.matchedUserStats?.acSubmissionNum?.find((d) => d.difficulty === 'Easy')?.count ??
-    null;
-  const liveMedium =
-    data?.mediumSolved ??
-    data?.matchedUserStats?.acSubmissionNum?.find((d) => d.difficulty === 'Medium')?.count ??
-    null;
-  const liveHard =
-    data?.hardSolved ??
-    data?.matchedUserStats?.acSubmissionNum?.find((d) => d.difficulty === 'Hard')?.count ??
-    null;
-
-  const easy = liveEasy && liveEasy >= leetcodeFallback.easy ? liveEasy : leetcodeFallback.easy;
-  const medium = liveMedium && liveMedium >= leetcodeFallback.medium ? liveMedium : leetcodeFallback.medium;
-  const hard = liveHard && liveHard >= leetcodeFallback.hard ? liveHard : leetcodeFallback.hard;
+  const { solved, easy, medium, hard } = leetcodeStats;
 
   return (
     <motion.div
@@ -213,7 +144,7 @@ const LeetCodeCard = ({ profile }: { profile: ProfileCard }) => {
               LeetCode
             </h2>
             <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-retro-orange/10 text-retro-orange border border-retro-orange/20 mt-0.5">
-              {leetcodeFallback.tier} • {leetcodeFallback.topPercentage}
+              {leetcodeStats.tier} • {leetcodeStats.topPercentage}
             </span>
           </div>
         </div>
@@ -231,14 +162,14 @@ const LeetCodeCard = ({ profile }: { profile: ProfileCard }) => {
       <div className="grid grid-cols-2 gap-4">
         <div className="glass-card p-4 text-center hover:border-retro-orange/30 dark:hover:border-white/20 transition-all duration-300">
           <div className="text-2xl font-extrabold text-retro-black dark:text-white mb-1">
-            {loading ? `${leetcodeFallback.solved}+` : `${displayedSolved.toLocaleString()}+`}
+            {`${solved.toLocaleString()}+`}
           </div>
           <div className="text-xs text-retro-gray dark:text-white/75 font-medium">Problems Solved</div>
         </div>
 
         <div className="glass-card p-4 text-center hover:border-retro-orange/30 dark:hover:border-white/20 transition-all duration-300">
           <div className="text-2xl font-extrabold text-retro-orange mb-1">
-            {leetcodeFallback.rating.toLocaleString()}
+            {leetcodeStats.rating.toLocaleString()}
           </div>
           <div className="text-xs text-retro-gray dark:text-white/75 font-medium">Contest Rating</div>
         </div>

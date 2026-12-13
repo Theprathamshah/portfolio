@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ExternalLinkIcon, GitHubIcon, LinkedInIcon } from '../ui/Icons';
 import {
+  contactInfo,
   experiences,
   featuredProjects,
   heroImpactMetrics,
@@ -127,7 +128,7 @@ export const Hero = () => {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-retro-black dark:text-white leading-tight tracking-tight">
               Build <span className="text-retro-orange text-glow">Scalable</span> Distributed Systems
             </h1>
-            <h2 className="text-2xl md:text-3xl font-bold text-retro-gray/50 dark:text-white/50 leading-tight">
+            <h2 className="text-2xl md:text-3xl font-bold text-retro-gray/70 dark:text-white/55 leading-tight">
               Cloud-Native Backend Architecture
             </h2>
           </motion.div>
@@ -178,7 +179,7 @@ export const Hero = () => {
                 rel="noopener noreferrer"
                 whileHover={{ y: -3, scale: 1.08 }}
                 whileTap={{ scale: 0.95 }}
-                className="p-2.5 rounded-full border border-retro-black/10 dark:border-white/10 hover:border-retro-orange/40 text-retro-gray/50 dark:text-white/40 hover:text-retro-orange transition-all duration-300"
+                className="p-2.5 rounded-full border border-retro-black/10 dark:border-white/10 hover:border-retro-orange/40 text-retro-gray/80 dark:text-white/60 hover:text-retro-orange transition-all duration-300"
                 aria-label="GitHub"
               >
                 <GitHubIcon className="w-5 h-5" />
@@ -190,17 +191,17 @@ export const Hero = () => {
                 rel="noopener noreferrer"
                 whileHover={{ y: -3, scale: 1.08 }}
                 whileTap={{ scale: 0.95 }}
-                className="p-2.5 rounded-full border border-retro-black/10 dark:border-white/10 hover:border-retro-orange/40 text-retro-gray/50 dark:text-white/40 hover:text-retro-orange transition-all duration-300"
+                className="p-2.5 rounded-full border border-retro-black/10 dark:border-white/10 hover:border-retro-orange/40 text-retro-gray/80 dark:text-white/60 hover:text-retro-orange transition-all duration-300"
                 aria-label="LinkedIn"
               >
                 <LinkedInIcon className="w-5 h-5" />
               </motion.a>
 
               <motion.a
-                href="mailto:itspratham2911@gmail.com"
+                href={`mailto:${contactInfo.email}`}
                 whileHover={{ y: -3, scale: 1.08 }}
                 whileTap={{ scale: 0.95 }}
-                className="p-2.5 rounded-full border border-retro-black/10 dark:border-white/10 hover:border-retro-orange/40 text-retro-gray/50 dark:text-white/40 hover:text-retro-orange transition-all duration-300"
+                className="p-2.5 rounded-full border border-retro-black/10 dark:border-white/10 hover:border-retro-orange/40 text-retro-gray/80 dark:text-white/60 hover:text-retro-orange transition-all duration-300"
                 aria-label="Email"
               >
                 <MailIcon className="w-5 h-5" />
@@ -305,7 +306,7 @@ export const Hero = () => {
                 to="/projects"
                 className="text-xs font-extrabold text-retro-orange hover:underline shrink-0"
               >
-                All 6 Projects →
+                All {featuredProjects.length} Projects →
               </Link>
             </div>
 
@@ -327,7 +328,7 @@ export const Hero = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${project.title} GitHub`}
-                            className="text-retro-gray/70 dark:text-white/60 hover:text-retro-orange"
+                            className="text-retro-gray/80 dark:text-white/60 hover:text-retro-orange"
                           >
                             <GitHubIcon className="w-4 h-4" />
                           </a>
@@ -338,7 +339,7 @@ export const Hero = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${project.title} Live App`}
-                            className="text-retro-gray/70 dark:text-white/60 hover:text-retro-orange"
+                            className="text-retro-gray/80 dark:text-white/60 hover:text-retro-orange"
                           >
                             <ExternalLinkIcon className="w-4 h-4" />
                           </a>
@@ -379,10 +380,11 @@ export const Hero = () => {
                 {currentRole.company} — {currentRole.role}
               </h3>
               <p className="text-xs text-retro-gray/75 dark:text-white/50 font-semibold mt-0.5 mb-3">
-                {currentRole.duration} • Acting Team Lead (5-member global team)
+                {currentRole.duration}
+                {currentRole.highlight && ` • ${currentRole.highlight}`}
               </p>
               <p className="text-xs text-retro-gray dark:text-white/70 font-medium leading-relaxed">
-                Engineered Wickes RMS (100K+ daily transactions), centralized Stock Master, cut Lambda receipt latency 30x, and reduced MTTR by 30% at 99.9% SLA.
+                {currentRole.summary}
               </p>
             </div>
           )}

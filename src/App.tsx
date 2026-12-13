@@ -1,4 +1,5 @@
 import { lazy } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { Layout } from './components/layout/Layout';
@@ -61,6 +62,7 @@ const ContactPage = () => (
 function App() {
   return (
     <ThemeProvider>
+      <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout />}>
@@ -74,6 +76,7 @@ function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

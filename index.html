@@ -27,7 +27,16 @@
     <meta property="twitter:image" content="https://prathamshah.netlify.app/og-image.jpg" />
 
     <link rel="preconnect" href="https://api.github.com" crossorigin>
-    <link rel="preconnect" href="https://alfa-leetcode-api.onrender.com" crossorigin>
+    <script>
+      // Apply the saved/system theme before first paint to avoid a light-mode flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
     <title>Pratham Shah | Backend & Distributed Systems Engineer</title>
 </head>
 

@@ -1,8 +1,9 @@
 import type {
+  ContactInfo,
   Education,
   EngineeringNote,
   Experience,
-  LeetCodeFallback,
+  LeetCodeStats,
   OpenSourceContribution,
   ProfileCard,
   Project,
@@ -12,6 +13,11 @@ import type {
 
 export const resumeUrl: string =
   import.meta.env.VITE_RESUME_URL || '/resume.pdf';
+
+export const contactInfo: ContactInfo = {
+  email: 'itspratham2911@gmail.com',
+  location: 'Umreth, Gujarat, India',
+};
 
 export const heroImpactMetrics = [
   { value: '30x', label: 'AWS Lambda Speedup', sublabel: '30s → 1s API latency' },
@@ -292,6 +298,9 @@ export const experiences: Experience[] = [
     duration: 'June 2024 — Present',
     location: 'Ahmedabad, India',
     current: true,
+    highlight: 'Acting Team Lead (5-member global team)',
+    summary:
+      'Engineered Wickes RMS (100K+ daily transactions), centralized Stock Master, cut Lambda receipt latency 30x, and reduced MTTR by 30% at 99.9% SLA.',
     achievements: [
       'Performance Engineering: Optimized a production AWS Lambda receipt-processing API, achieving a 30x performance improvement by reducing response time from 30 seconds to 1 second through MySQL query batching, atomic transactions, and batched EventBridge integration.',
       'Distributed Systems: Engineered a Replenishment Management System (RMS) processing 100,000+ daily order transactions for a major UK retail client (Wickes), ensuring data consistency across distributed services.',
@@ -374,7 +383,7 @@ export const openSourceContributions: OpenSourceContribution[] = [
   },
 ];
 
-export const leetcodeFallback: LeetCodeFallback = {
+export const leetcodeStats: LeetCodeStats = {
   tier: 'Knight',
   rating: 2030,
   topPercentage: 'Top 2.26%',

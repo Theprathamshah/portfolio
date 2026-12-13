@@ -79,6 +79,7 @@ export const Navbar = () => {
                 <li key={item.label}>
                   <Link
                     to={item.to}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${isActive
                         ? 'text-retro-orange bg-retro-orange/10 dark:bg-retro-orange/20 dark:text-retro-orange'
@@ -146,6 +147,7 @@ export const Navbar = () => {
                     <li key={item.label}>
                       <Link
                         to={item.to}
+                        aria-current={isActive ? 'page' : undefined}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`block px-4 py-3 text-sm font-medium transition-all duration-200 ${isActive
                             ? 'text-retro-orange bg-retro-orange/10 dark:bg-retro-orange/20'

@@ -17,6 +17,10 @@ export interface Experience {
   duration: string;
   location?: string;
   current?: boolean;
+  /** Short line shown next to the dates on the home page, e.g. a leadership note. */
+  highlight?: string;
+  /** One-sentence summary shown on the home page. */
+  summary?: string;
   achievements: string[];
   skills?: string[];
 }
@@ -46,7 +50,7 @@ export interface EngineeringNote {
   linkLabel?: string;
 }
 
-export interface LeetCodeFallback {
+export interface LeetCodeStats {
   tier: string;
   rating: number;
   topPercentage: string;
@@ -65,6 +69,11 @@ export interface ProfileCard {
     label: string;
     value: string;
   }[];
+}
+
+export interface ContactInfo {
+  email: string;
+  location: string;
 }
 
 export interface SocialLink {
