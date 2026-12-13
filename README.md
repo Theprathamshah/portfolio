@@ -132,13 +132,31 @@ portfolio/
 │   │   └── ui/              # ProjectCard, TechBadge, SystemArchitecture, Icons, ...
 │   ├── context/             # ThemeContext
 │   ├── data/portfolio.ts    # All site content
+│   ├── data/seo.ts          # Per-route titles/descriptions (drives pre-rendering)
+│   ├── entry-server.tsx     # Build-time renderer
 │   ├── hooks/               # useGitHubData, useFocusTrap
 │   ├── types/index.ts
 │   ├── App.tsx              # Routes
 │   └── main.tsx
-├── index.html               # Meta tags + pre-paint theme script
-└── netlify.toml             # SPA redirect, headers, cache rules
+├── scripts/prerender.mjs     # Build-time pre-rendering, 404.html, sitemap.xml
+├── index.html               # HTML template + pre-paint theme script
+└── netlify.toml             # Headers, cache rules
 ```
+
+## How the build works
+
+`npm run build` does four steps:
+
+1. `tsc -b`: type-check
+2. `vite build`: client bundle into `dist/`
+3. `vite build --ssr src/entry-server.tsx`: a throwaway server bundle into `dist-ssr/`
+4. `node scripts/prerender.mjs`: renders every route listed in `src/data/seo.ts` to `dist/<route>/index.html` with its own title, description, canonical URL and Open Graph/Twitter tags; writes `dist/404.html` and `dist/sitemap.xml`; deletes `dist-ssr/`
+
+In the browser, `main.tsx` hydrates the pre-rendered HTML. Netlify serves `404.html` with a real 404 status for unknown paths, so there is no SPA catch-all redirect.
+
+**Adding a page:** add the `<Route>` in `src/App.tsx` *and* an entry in `routeMeta` in `src/data/seo.ts`. A route missing from `seo.ts` is not pre-rendered and will 404 when loaded directly.
+
+**Pre-rendering rules:** don't read `window`, `document` or `localStorage` while rendering (only inside `useEffect`/handlers), and don't render anything that differs between build time and the browser (current path on the 404 page, dates, random values) until after mount.
 
 ## Environment variables
 

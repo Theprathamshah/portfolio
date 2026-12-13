@@ -12,12 +12,12 @@ const navItems = [
   { label: 'Contact', to: '/contact' },
 ];
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const location = useLocation();
   const currentPath = location.pathname;
 
@@ -104,13 +104,11 @@ export const Navbar = () => {
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg text-retro-gray dark:text-white/70 hover:text-retro-orange hover:bg-retro-paper dark:hover:bg-retro-gray/30 transition-all"
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              aria-label="Toggle dark mode"
             >
-              {theme === 'light' ? (
-                <MoonIcon className="w-5 h-5" />
-              ) : (
-                <SunIcon className="w-5 h-5" />
-              )}
+              {/* Both icons render and CSS picks one, so pre-rendered HTML matches either theme. */}
+              <MoonIcon className="w-5 h-5 dark:hidden" />
+              <SunIcon className="w-5 h-5 hidden dark:block" />
             </button>
 
             {/* Mobile Menu Button */}

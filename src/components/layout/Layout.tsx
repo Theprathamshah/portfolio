@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatedBackground } from '../ui/AnimatedBackground';
 import { Navbar } from './Navbar';
 import { Footer } from '../sections/Footer';
+import { getRouteMeta } from '@/data/seo';
 
 const PageLoader = () => (
   <div className="flex flex-col items-center justify-center min-h-[40vh] w-full text-retro-gray dark:text-white/60 select-none">
@@ -26,9 +27,13 @@ export const Layout = () => {
     };
   }, []);
 
-  // Scroll to top on route change
+  // Scroll to top and update the tab title/description on route change.
+  // (Pre-rendered HTML already has these; this covers client-side navigation.)
   useEffect(() => {
     window.scrollTo(0, 0);
+    const meta = getRouteMeta(location.pathname);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
   }, [location.pathname]);
 
   return (

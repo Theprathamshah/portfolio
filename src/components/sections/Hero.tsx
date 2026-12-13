@@ -13,7 +13,7 @@ import {
 import { SystemArchitecture } from '../ui/SystemArchitecture';
 import { TechBadge } from '../ui/TechBadge';
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 const socialIcons = {
   github: GitHubIcon,

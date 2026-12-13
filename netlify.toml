@@ -6,10 +6,8 @@
   NODE_VERSION = "20"
   SECRETS_SCAN_OMIT_KEYS = "VITE_WEB3FORMS_ACCESS_KEY"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No SPA catch-all redirect: every route is pre-rendered to its own index.html,
+# and Netlify serves dist/404.html with a real 404 status for anything else.
 
 [[headers]]
   for = "/*"
